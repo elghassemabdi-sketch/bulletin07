@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>bulletin07</title>
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0b4f8a"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="bulletin07">
+<meta name="claude:search" content="A school timetable generator in Arabic and French. The director enters the number of classes and teachers, their names and classes, then the page computes a clash-free weekly timetable and makes a PDF with one page per teacher. Blue header, four steps, coloured timetable grid. Also: emploi du temps, جدول زمني للأساتذة.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1217);--ink:light-dark(#10131a,#eef1f6);--mut:light-dark(#545d6b,#a4aebd);--line:light-dark(#d3d9e2,#333b48);--soft:light-dark(#eef3f9,#1a202b);--blue:light-dark(#0b4f8a,#7db8ec);--on:light-dark(#fff,#0b1622);--red:light-dark(#b3101d,#ff8d95);--ok:light-dark(#176b3a,#7fd6a0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Segoe UI",Tahoma,"Noto Sans Arabic",Arial,sans-serif;overflow-x:clip}
+header{background:#0b4f8a;color:#fff}.in{max-width:1180px;margin:auto;padding:16px}
+header .in{display:flex;flex-wrap:wrap;gap:10px;align-items:center}header h1{font-size:30px;line-height:1.15;margin:0;flex:1 1 220px}header small{display:block;font-size:14px;font-weight:400;opacity:.9}
+button,select,input{font:inherit;color:inherit}
+button,select{min-height:44px;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:6px 14px;cursor:pointer}
+header button{background:transparent;border-color:#ffffff88;color:#fff}
+button.p{background:var(--blue);color:var(--on);border-color:var(--blue);font-weight:600}button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+input[type=text],input[type=number]{min-height:44px;border:1px solid var(--line);border-radius:8px;padding:6px 12px;background:var(--bg);width:100%;font-size:16px}
+nav{background:var(--soft);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}nav .in{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding-block:8px}
+nav button{padding:4px;font-size:14px;line-height:1.25;border-color:transparent;background:transparent}nav button[aria-current=step]{background:var(--blue);color:var(--on);font-weight:700}
+h2{font-size:23px;margin:10px 0 4px;line-height:1.25}h3{font-size:17px;margin:18px 0 8px}p{margin:4px 0 12px;max-width:70ch}.mut{color:var(--mut);font-size:14px}
+.g{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.g.w{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.st{border:1px solid var(--line);border-radius:10px;padding:8px 10px}.st.on{background:var(--soft);border-color:var(--blue)}.st b{display:block}
+.num{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;text-align:center;margin-top:6px}.num button{padding:0;font-size:22px;line-height:1}.num output{font-size:20px;font-weight:700}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}.row>label{flex:1 1 240px}
+.chk{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}.chk input{width:22px;height:22px;accent-color:#0b4f8a}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{border:1px solid var(--line);padding:4px 6px;text-align:center}
+.hrs input{width:54px;min-height:40px;padding:2px;text-align:center}.hrs th{font-size:13px}
+.t{border-top:1px solid var(--line);padding:14px 0}.t .hd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}
+.ch{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}.ch>span{flex:0 0 100%;font-weight:600;font-size:15px;display:flex;align-items:center;gap:8px}
+.ch button{min-width:58px;padding:4px 10px;direction:ltr}.ch button[aria-pressed=true]{background:var(--blue);color:var(--on);border-color:var(--blue);font-weight:700}.ch button.tk{opacity:.5;border-style:dashed}
+.ch .x{min-width:44px;direction:inherit;color:var(--red)}.off button[aria-pressed=true]{background:var(--red);border-color:var(--red)}
+.msg{border-radius:10px;padding:10px 14px;margin:12px 0;border:1px solid var(--line);background:var(--soft)}.msg.e{border-color:var(--red)}.msg.k{border-color:var(--ok)}.msg ul{margin:6px 0;padding-inline-start:20px}
+.bar{height:10px;background:var(--line);border-radius:5px;overflow:hidden}.bar i{display:block;height:100%;background:var(--blue)}
+.tt{table-layout:fixed;min-width:620px}.tt th{background:#0b4f8a;color:#fff;font-weight:600;font-size:14px}.tt th:first-child{width:84px}.tt td{height:54px;font-size:14px;line-height:1.25;color:#10131a;background:#fff}.tt td.no{background:#c9ced6}.tt td b{display:block;font-size:15px}
+.ft{display:flex;justify-content:space-between;gap:10px;margin:24px 0 40px}details>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--blue)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#sv{font-size:14px}.gate{max-width:520px;margin:0 auto;display:grid;gap:14px}.gate label{display:block}.gate .p{width:100%}.code{font:700 30px/1.3 Consolas,monospace;direction:ltr;text-align:center;letter-spacing:2px;border:2px dashed var(--blue);border-radius:10px;padding:14px;user-select:all}
+.ec{border-top:1px solid var(--line);padding:14px 0}.ec b{font-size:18px}[hidden]{display:none!important}
+</style></head><body>
+<header><div class="in"><h1 id="ttl">bulletin07<small>جداول الأساتذة · Emplois du temps</small></h1><span id="sv" role="status"></span><button id="back" hidden></button><button id="out" hidden></button><button id="inst" hidden></button><button id="lang">Français</button></div></header><div id="ios" class="in mut" hidden></div>
+<nav><div class="in" id="nav"></div></nav>
+<main class="in" id="main"></main>
+<input type="file" id="file" accept=".json,application/json" hidden>
+<script id="moteur">
+/* ===== MOTEUR emploi du temps - version 2.1 =====
+   pb = { DH:[6,6,6,6,4,4], cls:[{id, needs:{AR:5,...}}], tch:[{id, off:[0..5]}], own:{"classe|matiere": indexEnseignant} } */
+// jours necessaires pour une matiere : 2 h par jour ; option pb.tri : une matiere de 7 h tient en 3 jours (2+2+3)
+const edtNd = (pb, h) => pb.tri && h === 7 ? 3 : Math.ceil(h / 2);
+const EDT_MAXJ = 3;   // regle : 3 jours au plus
+const EDT_EXC = 2;    // exceptions a 4 jours que le moteur peut ajouter
+function edtMinDays(pb, t, hoursList, total) {
+  // nombre minimal de jours consecutifs pour un enseignant
+  const av = edtAvail(pb, t);
+  let n = total > 0 ? 2 : 0;
+  for (const h of hoursList) n = Math.max(n, edtNd(pb, h));
+  n = Math.min(Math.max(n, total > 0 ? 1 : 0), Math.max(n, 1));
+  for (; n <= av.length; n++) {
+    let best = 0;
+    for (let i = 0; i + n <= av.length; i++) {
+      let s = 0; for (let k = 0; k < n; k++) s += pb.DH[av[i + k]];
+      best = Math.max(best, s);
+    }
+    if (best >= total) return n;
+  }
+  return n <= av.length ? n : 99;
+}
+// plafond d'heures : seulement pour un enseignant qui a une fonction administrative
+const edtCap = t => t.role ? t.max : Infinity;
+// matiere essentielle d'une classe : 4 h ou plus par semaine ; plus elle a d'heures, plus elle est prioritaire le matin
+const EDT_ESS = 4;
+// priorites : 1) jamais 2 h d'attente dans une journee (un 4e jour si necessaire ; 1 h est toleree) 2) jours de presence 3) matieres essentielles le matin
+const EDT_LW = 1.3;
+// 6 h ou plus : jamais apres 12h (quasi interdit) ; 4-5 h : evite si possible
+const EDT_BIG = 6;
+// matieres essentielles : liste de la classe (c.ess) choisie selon la filiere ; sinon 4 h ou plus
+const edtIsE = (c, s) => c.ess ? c.ess.includes(s) : c.needs[s] >= EDT_ESS;
+const EDT_EW = 5;                                                       // cout d'une heure essentielle apres 12h
+const edtLateW = (c, s) => edtIsE(c, s) ? EDT_EW : 0;
+const edtMidW = (c, s) => edtIsE(c, s) ? 0.05 : 0;                      // 8h-10h prefere a 10h-12h
+function edtLate(pb, cells) { // seances essentielles placees apres 12h
+  const C = {}; for (const c of pb.cls) C[c.id] = c;
+  return cells.filter(x => x.h >= 4 && edtIsE(C[x.c], x.s));
+}
+function edtDays(pb, cells) { // nombre de jours de presence de chaque enseignant
+  return pb.tch.map((_, t) => new Set(cells.filter(x => x.t === t).map(x => x.d)).size);
+}
+function edtSoft(pb, cells) {
+  const C = {}; for (const c of pb.cls) C[c.id] = c; let v = 0;
+  for (const x of cells) { const c = C[x.c]; v += x.n * (x.h >= 4 ? edtLateW(c, x.s) : x.h >= 2 ? edtMidW(c, x.s) : 0); }
+  return v;
+}
+function edtAvail(pb, t) {
+  const off = pb.tch[t].off || [], r = [];
+  for (let d = 0; d < 6; d++) if (pb.DH[d] > 0 && !off.includes(d)) r.push(d);
+  return r;
+}
+function edtLoads(pb) {
+  const L = pb.tch.map(() => ({ total: 0, list: [] }));
+  for (const c of pb.cls) for (const s in c.needs) {
+    const h = c.needs[s], t = pb.own[c.id + '|' + s];
+    if (h > 0 && t != null) { L[t].total += h; L[t].list.push(h); }
+  }
+  return L;
+}
+/* Recuit simule. tick(progress) -> Promise ; retourne {ok, cells, days} */
+async function edtSolve(pb, opt) {
+  opt = opt || {};
+  const rnd = opt.rnd || Math.random, now = () => Date.now();
+  const nC = pb.cls.length, nT = pb.tch.length, DH = pb.DH;
+  const blocks = [];
+  for (let d = 0; d < 6; d++) for (let b = 0; b < DH[d] / 2; b++) blocks.push([d, b]);
+  const nB = blocks.length;
+  // pieces
+  const pS = [], pT = [], pC = [], subj = {}; let nS = 0;
+  const doubles = [], singles = [];
+  pb.cls.forEach((c, ci) => {
+    doubles[ci] = []; singles[ci] = [];
+    for (const s in c.needs) {
+      const h = c.needs[s]; if (!h) continue;
+      if (!(s in subj)) subj[s] = nS++;
+      const t = pb.own[c.id + '|' + s];
+      for (let k = 0; k < Math.floor(h / 2); k++) { doubles[ci].push(pS.length); pS.push(s); pT.push(t); pC.push(ci); }
+      if (h % 2) { singles[ci].push(pS.length); pS.push(s); pT.push(t); pC.push(ci); }
+    }
+  });
+  const lateW = pS.map((s, p) => edtLateW(pb.cls[pC[p]], s)), midW = pS.map((s, p) => edtMidW(pb.cls[pC[p]], s));
+  const tri7 = pS.map((s, p) => pb.tri && pb.cls[pC[p]].needs[s] === 7 ? 1 : 0);
+  let soft = 1;
+  const tcl = pb.tch.map(() => []); pT.forEach((t, p) => { if (!tcl[t].includes(pC[p])) tcl[t].push(pC[p]); });
+  const sid = pS.map(s => subj[s]);
+  const loads = edtLoads(pb), avail = pb.tch.map((_, t) => edtAvail(pb, t));
+  const base = loads.map((l, t) => l.total ? edtMinDays(pb, t, l.list, l.total) : 0);
+  const W = { sg: 3, clash: 4, dup: 4, hole: 3, out: 2.2, gap: 0.15 };
+  const start = now(), limit = opt.limit || 420000; const attempt0 = opt.attempt || 3000 + 200 * nC; let keep = null;
+  // groupe a 2 jours : enseignants dont les matieres et les heures le permettent (12 h au plus), les plus legers d'abord
+  const can2 = base.map((b, t) => b && b <= 2 ? t : -1).filter(t => t >= 0).sort((a, b) => loads[a].total - loads[b].total);
+  const first2 = new Set(can2.filter((t, i) => loads[t].total <= 8));
+  const span = base.map((b, t) => b && b < EDT_MAXJ && !first2.has(t) ? Math.min(EDT_MAXJ, avail[t].length) : b);
+  const span0 = span.slice(); let exc = 0, hk = 0; const tw = new Float64Array(nT).fill(1);
+  // phase 2 : des qu'un tableau valable existe, on supprime les heures creuses des enseignants
+  let best = null, tries = 0, good = null, pol = 0, polEnd = 0, stale = 0, cur = null;
+  const scoreOf = (cells, gaps) => gaps * 1.5 + 30 * edtSingle(pb, cells).reduce((a, b) => a + b, 0) + 25 * edtWait2(pb, cells).reduce((a, b) => a + b, 0) + edtSoft(pb, cells) + 12 * edtDays(pb, cells).filter((n, t) => n > Math.max(EDT_MAXJ, base[t])).length - 3 * edtDays(pb, cells).filter((n, t) => n && n <= 2 && loads[t].total).length;
+  if (opt.from) { // amelioration d'un tableau existant
+    const D = new Set(doubles.flat()), used = new Set(), ci = {}; pb.cls.forEach((c, i) => ci[c.id] = i);
+    const A = pb.cls.map(() => new Int32Array(2 * nB).fill(-1));
+    for (const x of opt.from) { const c = ci[x.c], b = blocks.findIndex(q => q[0] === x.d && q[1] === x.h >> 1), p = (x.n === 2 ? doubles : singles)[c].find(q => pS[q] === x.s && !used.has(q)); used.add(p);
+      A[c][2 * b + (x.h & 1)] = p; if (x.n === 2) A[c][2 * b + 1] = p; }
+    const days = edtDays(pb, opt.from), g = edtGaps(pb, opt.from).reduce((a, b) => a + b, 0);
+    good = { cells: opt.from, gaps: g, late: edtLate(pb, opt.from).length, score: scoreOf(opt.from, g), A, span: span.map((x, t) => Math.max(x, days[t])) };
+    keep = A.map(a => a.slice()); polEnd = now() + (opt.polish || 40000 + 6000 * nC); if (opt.best) opt.best(good);
+  }
+  if (opt.init) { good = opt.init; keep = good.A.map(a => Int32Array.from(a)); polEnd = now() + opt.polish; for (let t = 0; t < nT; t++) span[t] = Math.max(span[t], good.span[t]); }
+  while (good ? now() < polEnd : now() - start < limit) {
+    const warm = keep && (good || hk < 9); tries++; W.gap = good ? (opt.pg ?? 1) : (opt.hg ?? 0.1); { const f = good ? (opt.hf ?? 5) : 1; W.clash = 4 * f; W.dup = 4 * f; W.hole = 3 * f; W.out = 2.2 * f; } soft = good ? 1 : (opt.hs ?? 0.05);
+    if (good) { // a chaque passe, on essaie de ramener a 3 jours un ou deux enseignants qui en ont 4
+      for (let t = 0; t < nT; t++) span[t] = good.span[t];
+      // attente de 2 h restante : cet enseignant recoit un jour de plus (4 au maximum)
+      const w2 = edtWait2(pb, good.cells), bad2 = w2.some(x => x); w2.forEach((g, t) => { if (g) span[t] = Math.max(span[t], Math.min(span[t] + 1, EDT_MAXJ + 1, avail[t].length)); });
+      const ex = []; for (let t = 0; t < nT; t++) if (span[t] > Math.max(EDT_MAXJ, base[t])) ex.push(t);
+      shuffle(ex); if (!bad2 && pol % 3 === 1) for (const t of ex.slice(0, 1)) span[t] = Math.max(EDT_MAXJ, base[t]);
+      if (!bad2 && (pol % 3 === 2 || (pol % 3 === 1 && !ex.length))) { // passage de 3 a 2 jours
+        const n = edtDays(pb, good.cells), z = can2.filter(t => n[t] > 2); shuffle(z); for (const t of z.slice(0, 1)) span[t] = 2;
+      }
+    }
+    const attempt = Math.min(45000, attempt0 * (good ? 2.2 : warm ? .6 : 1) * (1 + (good ? pol * .1 : tries * .05)));
+    // etat : A[c][2*b+q] = piece ou -1
+    const A = [], cnt = []; for (let t = 0; t < nT; t++) cnt.push(new Int16Array(48));
+    const slot = (b, q) => blocks[b][0] * 8 + 2 * blocks[b][1] + q;
+    const isD = new Uint8Array(pS.length); doubles.forEach(x => x.forEach(p => isD[p] = 1));
+    for (let c = 0; c < nC; c++) {
+      if (warm) { const a = keep[c]; for (let i = 0; i < a.length; i++) if (a[i] >= 0) cnt[pT[a[i]]][slot(i >> 1, i & 1)]++; A.push(a); continue; }
+      const a = new Int32Array(2 * nB).fill(-1), units = [];
+      for (const p of doubles[c]) { units.push([p, p]); isD[p] = 1; }
+      const sg = singles[c].slice(); shuffle(sg);
+      while (sg.length) units.push([sg.pop(), sg.length ? sg.pop() : -1]);
+      while (units.length < nB) units.push([-1, -1]);
+      shuffle(units);
+      for (let b = 0; b < nB; b++) for (let q = 0; q < 2; q++) {
+        const p = units[b][q]; a[2 * b + q] = p; if (p >= 0) cnt[pT[p]][slot(b, q)]++;
+      }
+      A.push(a);
+    }
+    const dayFirst = [], acc = []; { let i = 0; for (let d = 0; d < 6; d++) { dayFirst.push(i); i += DH[d]; } acc.push(i); }
+    const mark = new Int32Array(nS + 1); let stamp = 0;
+    const cday = (c, d) => { // cout classe/jour
+      const a = A[c], o = dayFirst[d]; let dup = 0, hole = 0, emp = 0, pen = 0, pre = -1, preD = 0, trip = 0; stamp++;
+      for (let h = 0; h < DH[d]; h++) {
+        const p = a[o + h];
+        if (p < 0) { emp++; pre = -1; continue; }
+        hole += emp; emp = 0; if (h >= 4) pen += lateW[p]; else if (h >= 2) pen += midW[p];
+        if (isD[p] && (h & 1)) continue;
+        if (mark[sid[p]] === stamp) { if (!(tri7[p] && pre === sid[p] && !trip && !(isD[p] && preD))) dup++; else trip = 1; } else mark[sid[p]] = stamp;
+        pre = sid[p]; preD = isD[p];
+      }
+      return dup * W.dup + hole * W.hole + soft * pen;
+    };
+    const hd = new Float64Array(6);
+    const tcost = t => {
+      const n = cnt[t]; let clash = 0, gap = 0, tot = 0;
+      for (let d = 0; d < 6; d++) {
+        let s = 0, f = -1, l = -1, busy = 0;
+        for (let h = 0; h < DH[d]; h++) { const v = n[d * 8 + h]; if (v) { s += v; busy++; if (f < 0) f = h; l = h; if (v > 1) clash += v - 1; } }
+        hd[d] = s; tot += s; if (busy) { const w = l - f + 1 - busy; gap += w > 1 ? 1 + 5 * (w - 1) : w; }
+      }
+      const av = avail[t], k = Math.min(span[t], av.length); let bw = 0;
+      for (let i = 0; i + k <= av.length; i++) { let s = 0; for (let j = 0; j < k; j++) s += hd[av[i + j]]; if (s > bw) bw = s; }
+      let sg = 0; if (tot > 1) for (let d = 0; d < 6; d++) if (hd[d] === 1) sg++; // eviter un deplacement pour une seule heure
+      let a1 = -1, a2 = -1, nd = 0; for (let i = 0; i < av.length; i++) if (hd[av[i]]) { if (a1 < 0) a1 = i; a2 = i; nd++; }
+      if (nd) clash += (a2 - a1 + 1 - nd) * .8; // jour vide entre deux jours de travail
+      return (clash * W.clash + (tot - bw) * W.out) * tw[t] + sg * W.sg + gap * W.gap;
+    };
+    let cost = 0; const TC = new Float64Array(nT), CD = [];
+    for (let t = 0; t < nT; t++) cost += TC[t] = tcost(t);
+    for (let c = 0; c < nC; c++) { CD.push(new Float64Array(6)); for (let d = 0; d < 6; d++) cost += CD[c][d] = cday(c, d); }
+    const t0 = now(), T1 = good ? (opt.pt || [0.8, 1.1, 1.4])[pol % 3] : warm ? (opt.ht || [0.4, 0.8, 1.2])[hk % 3] : 2.5, T2 = good ? 0.07 : 0.16; let T = T1, it = 0, stop = false, lastY = t0;
+    const tn = [], ts = [], put = (p, s, v) => { if (p >= 0) { cnt[pT[p]][s] += v; if (!ts.includes(pT[p])) ts.push(pT[p]); } };
+    const hot = []; let hotP = 0;
+    while (!stop) {
+      hot.length = 0; for (let t = 0; t < nT; t++) if (TC[t] > .01) hot.push(t); hotP = hot.length ? .1 : 0;
+      for (let k = 0; k < 2000; k++) {
+        it++;
+        let c = (rnd() * nC) | 0, i = (rnd() * 2 * nB) | 0;
+        if (rnd() < hotP) { const t = hot[(rnd() * hot.length) | 0], cs = tcl[t]; c = cs[(rnd() * cs.length) | 0]; const z = A[c]; for (let y = 0; y < 2 * nB; y++) { const p = z[(i + y) % (2 * nB)]; if (p >= 0 && pT[p] === t) { i = (i + y) % (2 * nB); break; } } }
+        const a = A[c]; let j = (rnd() * 2 * nB) | 0, len;
+        if (i === j) continue;
+        const bi = i >> 1, bj = j >> 1, di = blocks[bi][0], dj = blocks[bj][0];
+        const dbl = (a[i] >= 0 && isD[a[i]]) || (a[j] >= 0 && isD[a[j]]);
+        if (dbl || rnd() < .3) { if (bi === bj) continue; i = 2 * bi; j = 2 * bj; len = 2; if (a[i] < 0 && a[j] < 0 && a[i + 1] < 0 && a[j + 1] < 0) continue; }
+        else { len = 1; if (a[i] === a[j]) continue; }
+        ts.length = 0;
+        if (bi !== bj && rnd() < .25) { // chaine : echange de deux creneaux pour plusieurs classes a la fois, sans creer de conflit
+          const X = 2 * bi, Y = 2 * bj, ch = [c];
+          for (let u = 0; u < ch.length && ch.length < 14; u++) for (let q = 0; q < 2; q++) for (let w = 0; w < 2; w++) {
+            const p = A[ch[u]][(w ? Y : X) + q]; if (p < 0) continue; const t = pT[p], o = (w ? X : Y) + q;
+            for (const m of tcl[t]) if (!ch.includes(m)) { const v = A[m][o]; if (v >= 0 && pT[v] === t) ch.push(m); }
+          }
+          const mv = () => { for (const m of ch) { const z = A[m]; for (let q = 0; q < 2; q++) { const x = z[X + q], y = z[Y + q], si = slot(bi, q), sj = slot(bj, q); put(x, si, -1); put(y, sj, -1); put(x, sj, 1); put(y, si, 1); z[X + q] = y; z[Y + q] = x; } } };
+          mv(); let dl = 0;
+          for (const m of ch) { dl += cday(m, di) - CD[m][di]; if (dj !== di) dl += cday(m, dj) - CD[m][dj]; }
+          for (let q = 0; q < ts.length; q++) dl += tcost(ts[q]) - TC[ts[q]];
+          if (dl <= 0 || rnd() < Math.exp(-dl / T)) { cost += dl; for (const m of ch) { CD[m][di] = cday(m, di); CD[m][dj] = cday(m, dj); } for (let q = 0; q < ts.length; q++) TC[ts[q]] = tcost(ts[q]); } else mv();
+          continue;
+        }
+        const swap = () => { for (let q = 0; q < len; q++) { const x = a[i + q], y = a[j + q], si = slot(bi, (i + q) & 1), sj = slot(bj, (j + q) & 1);
+          put(x, si, -1); put(y, sj, -1); put(x, sj, 1); put(y, si, 1); a[i + q] = y; a[j + q] = x; } };
+        swap();
+        const n1 = cday(c, di), n2 = dj !== di ? cday(c, dj) : n1; let dl = n1 - CD[c][di]; if (dj !== di) dl += n2 - CD[c][dj];
+        if (dl < T * 12 + 12) for (let q = 0; q < ts.length; q++) dl += (tn[q] = tcost(ts[q])) - TC[ts[q]];
+        if (dl <= 0 || rnd() < Math.exp(-dl / T)) {
+          cost += dl; CD[c][di] = n1; CD[c][dj] = n2; for (let q = 0; q < ts.length; q++) TC[ts[q]] = tn[q];
+        } else swap();
+      }
+      const e = now(), f = (e - t0) / attempt; T = T1 * Math.pow(T2 / T1, Math.min(1, f));
+      if (f >= 1) stop = true;
+      if (e - lastY > 40) { if (opt.tick) await opt.tick(Math.min(1, f), tries, good ? good.gaps : -1); lastY = now(); if (opt.cancel && opt.cancel()) return good ? done() : { ok: false, cancelled: true }; }
+    }
+    // bilan des contraintes dures
+    let hard = 0, hc = 0; const bad = new Set(); soft = 0; const tws = tw.slice(); tw.fill(1);
+    for (let c = 0; c < nC; c++) for (let d = 0; d < 6; d++) if (cday(c, d) > 0) { hard++; hc += cday(c, d); for (let h = 0; h < DH[d]; h++) { const p = A[c][dayFirst[d] + h]; if (p >= 0) bad.add(pT[p]); } }
+    for (let t = 0; t < nT; t++) { const g = W.gap, g2 = W.sg; W.gap = 0; W.sg = 0; if (tcost(t) > 1e-6) { hard++; hc += tcost(t); bad.add(t); } W.gap = g; W.sg = g2; }
+    tw.set(tws); soft = good ? 1 : 0.05;
+    const cells = [];
+    for (let c = 0; c < nC; c++) for (let b = 0; b < nB; b++) for (let q = 0; q < 2; q++) {
+      const p = A[c][2 * b + q]; if (p < 0 || (isD[p] && q)) continue;
+      cells.push({ c: pb.cls[c].id, s: pS[p], t: pT[p], d: blocks[b][0], h: 2 * blocks[b][1] + q, n: isD[p] ? 2 : 1 });
+    }
+    if (!best || hard < best.hard) best = { hard, cells, bad: [...bad] };
+    if (!cur || hc <= cur.hc + (opt.tol ?? 1) || hk >= 9) { if (!cur || hc < cur.hc || hk >= 9) hk = 0; cur = { hc, A }; } hk++;
+    if (opt.log) opt.log(tries, hard, it, ((now() - start) / 1000) | 0, bad.size, exc, [...bad]);
+    if (!hard || good) {
+      tw.fill(1);
+      const gaps = edtGaps(pb, cells).reduce((a, b) => a + b, 0), score = scoreOf(cells, gaps);
+      if (!hard && (!good || score < good.score - 1e-6)) { if (good && score < good.score - .4) stale = 0; if (!good) polEnd = now() + (opt.polish || 40000 + 6000 * nC); good = { cells, gaps, score, span: span.slice(), late: edtLate(pb, cells).length, A: A.map(a => a.slice()) }; if (opt.best) opt.best(good); }
+      if (good.gaps === 0 && stale >= 7) return done();
+      pol++; stale++; 
+      keep = good.A.map(a => a.slice()); continue;
+    }
+    // blocage : d'abord 3 jours ; un 4e jour reste exceptionnel (2 enseignants au plus), davantage seulement en dernier recours
+    keep = cur.A.map(a => a.slice()); // on repart du meilleur etat, en insistant sur les enseignants bloquants
+    for (let t = 0; t < nT; t++) tw[t] = bad.has(t) ? Math.min(4, tw[t] * 1.35) : 1 + (tw[t] - 1) * .9;
+    const last = now() - start > limit * .6;
+    for (const t of bad) {
+      if (span[t] < Math.min(EDT_MAXJ, avail[t].length)) span[t]++;
+      else if (span[t] === EDT_MAXJ && span[t] < avail[t].length && tries > 5 && (exc < EDT_EXC || last) && rnd() < .25) { span[t]++; exc++; }
+    }
+  }
+  if (good) return done();
+  return { ok: false, hard: best.hard, bad: best.bad, cells: best.cells, tries };
+  function done() { return { ok: true, cells: good.cells, gaps: good.gaps, score: good.score, tries, ms: now() - start, relaxed: span.map((s, t) => s > base[t] ? t : -1).filter(t => t >= 0) }; }
+  function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = (rnd() * (i + 1)) | 0;[a[i], a[j]] = [a[j], a[i]]; } }
+}
+/* Heures creuses de chaque enseignant (entre deux cours du meme jour) */
+function edtGaps(pb, cells) {
+  return pb.tch.map((_, t) => { let g = 0; for (let d = 0; d < 6; d++) { let a = 99, b = -1, n = 0; for (const x of cells) if (x.t === t && x.d === d) { a = Math.min(a, x.h); b = Math.max(b, x.h + x.n); n += x.n; } if (n) g += b - a - n; } return g; });
+}
+/* Plusieurs recherches en parallele (Web Workers) ; on garde le meilleur tableau. Repli : recherche simple. */
+function edtRun(pb, o, src) {
+  let W = [], n = Math.max(1, Math.min(4, (self.navigator && navigator.hardwareConcurrency || 2) - 1));
+  return new Promise(resolve => {
+    let end = false, best = null, stop = 0, failed = [], ready = false; const P = [];
+    const finish = r => { if (end) return; end = true; clearInterval(iv); clearTimeout(to); W.forEach(w => w.terminate()); resolve(r); };
+    const alone = () => { if (end || ready) return; W.forEach(w => w.terminate()); W = []; clearInterval(iv); clearTimeout(to); end = true; edtSolve(pb, o).then(resolve); };
+    const iv = setInterval(() => { if (o.cancel && o.cancel() && !stop) { stop = 1; finish(best ? { ok: true, cells: best.cells, gaps: best.gaps } : { ok: false, cancelled: true }); } }, 200);
+    const to = setTimeout(alone, 6000);
+    try {
+      const url = URL.createObjectURL(new Blob([src + ';onmessage=e=>{const{pb,from}=e.data;edtSolve(pb,{from,tick:async(f,n,g)=>{postMessage({p:[f,n,g]})},best:g=>postMessage({best:{cells:g.cells,gaps:g.gaps,score:g.score}})}).then(r=>postMessage({end:r}))};postMessage({ok:1})'], { type: 'text/javascript' }));
+      for (let i = 0; i < n; i++) {
+        const w = new Worker(url); W.push(w);
+        w.onerror = alone;
+        w.onmessage = e => { const m = e.data; if (end) return;
+          if (m.ok) { ready = true; clearTimeout(to); w.postMessage(JSON.parse(JSON.stringify({ pb, from: o.from }))); }
+          if (m.best && (!best || m.best.score < best.score)) best = m.best;
+          if (m.p) { P[i] = m.p; if (o.tick) o.tick(m.p[0], Math.max(...P.map(x => x ? x[1] : 0)), best ? best.gaps : -1); }
+          if (m.end) { if (best) finish({ ok: true, cells: best.cells, gaps: best.gaps }); else { failed.push(m.end); if (failed.length === n) finish(failed.sort((a, b) => a.hard - b.hard)[0]); } } };
+      }
+    } catch (e) { alone(); }
+  });
+}
+/* Jours ou un enseignant ne vient que pour une heure */
+function edtSingle(pb, cells) {
+  const T = pb.tch.map(() => [0, 0, 0, 0, 0, 0]); for (const x of cells) T[x.t][x.d] += x.n;
+  return T.map(a => a.reduce((s, v) => s + v, 0) > 1 ? a.filter(v => v === 1).length : 0);
+}
+/* Jours ou un enseignant attend 2 h ou plus entre ses cours */
+function edtWait2(pb, cells) {
+  return pb.tch.map((_, t) => { let k = 0; for (let d = 0; d < 6; d++) { const x = cells.filter(c => c.t === t && c.d === d); if (x.length && Math.max(...x.map(c => c.h + c.n)) - Math.min(...x.map(c => c.h)) - x.reduce((a, c) => a + c.n, 0) > 1) k++; } return k; });
+}
+/* Controle independant du resultat : liste d'erreurs (vide = correct) */
+function edtCheck(pb, cells) {
+  const E = [], cg = {}, tg = {}, sd = {}, tot = {};
+  for (const x of cells) {
+    const k = x.c + '|' + x.s; tot[k] = (tot[k] || 0) + x.n;
+    const kd = k + '/' + x.d; (sd[kd] = sd[kd] || []).push(x);
+    if (pb.own[k] !== x.t) E.push('enseignant ' + k);
+    if ((pb.tch[x.t].off || []).includes(x.d)) E.push('jour interdit ' + k);
+    for (let h = x.h; h < x.h + x.n; h++) {
+      if (h >= pb.DH[x.d]) E.push('hors horaire ' + k);
+      const a = x.c + '|' + x.d + '|' + h, b = x.t + '|' + x.d + '|' + h;
+      if (cg[a]) E.push('conflit classe ' + a); if (tg[b]) E.push('conflit enseignant ' + b); cg[a] = tg[b] = 1;
+    }
+  }
+  for (const kd in sd) if (sd[kd].length > 1) { const [a, b] = sd[kd].sort((x, y) => x.h - y.h), c = pb.cls.find(q => q.id === a.c);
+    if (!(pb.tri && c && c.needs[a.s] === 7 && sd[kd].length === 2 && a.n + b.n === 3 && a.h + a.n === b.h)) E.push('double matiere ' + kd); }
+  for (const c of pb.cls) {
+    for (const s in c.needs) if ((tot[c.id + '|' + s] || 0) !== c.needs[s]) E.push('heures ' + c.id + ' ' + s);
+    for (let d = 0; d < 6; d++) { let e = 0; for (let h = 0; h < pb.DH[d]; h++) { if (!cg[c.id + '|' + d + '|' + h]) e = 1; else if (e) { E.push('trou ' + c.id + ' ' + d); break; } } }
+  }
+  edtLoads(pb).forEach((l, t) => { if (l.total > edtCap(pb.tch[t])) E.push('plafond depasse ' + t); });
+  pb.tch.forEach((_, t) => { // jours consecutifs (parmi les jours disponibles)
+    const av = edtAvail(pb, t), u = av.map((d, i) => cells.some(x => x.t === t && x.d === d) ? i : -1).filter(i => i >= 0);
+    if (u.length && u[u.length - 1] - u[0] + 1 > u.length) E.push('jours non consecutifs ' + t);
+  });
+  return E;
+}
+/* Repartition automatique des classes sans enseignant ; can(t,s) ; fixe les affectations existantes */
+function edtAssign(pb, can) {
+  const own = Object.assign({}, pb.own), q = Object.assign({}, pb, { own }), todo = [];
+  for (const c of pb.cls) for (const s in c.needs) if (c.needs[s] > 0 && own[c.id + '|' + s] == null) todo.push([c.id + '|' + s, s, c.needs[s]]);
+  todo.sort((a, b) => b[2] - a[2]);
+  const dn = l => Math.max(0, ...l.list.map(h => edtNd(pb, h)), Math.ceil(l.total / 6));
+  const L = edtLoads(q), val = l => l.total * l.total + 25 * Math.max(0, dn(l) - 2) + 300 * Math.max(0, dn(l) - EDT_MAXJ);
+  const add = (t, h) => { L[t].total += h; L[t].list.push(h); }, rem = (t, h) => { L[t].total -= h; L[t].list.splice(L[t].list.indexOf(h), 1); };
+  const cost = (t, h) => { if (L[t].total + h > edtCap(pb.tch[t])) return 1e9; const a = val(L[t]); add(t, h); const b = val(L[t]); rem(t, h); return b - a; };
+  const T = {}; for (const [, s] of todo) T[s] = T[s] || pb.tch.map((_, t) => t).filter(t => can(t, s));
+  const mov = [];
+  for (const [k, s, h] of todo) { let b = -1, bc = 1e9; for (const t of T[s]) { const x = cost(t, h); if (x < bc) { bc = x; b = t; } } if (b >= 0) { own[k] = b; add(b, h); mov.push([k, s, h]); } }
+  for (let r = 0, ch = true; r < 50 && ch; r++) { ch = false;
+    for (const [k, s, h] of mov) { const t = own[k]; rem(t, h); let b = t, bc = cost(t, h) - 1e-6; for (const u of T[s]) { const x = cost(u, h); if (x < bc) { bc = x; b = u; } } add(b, h); if (b !== t) { own[k] = b; ch = true; } }
+    for (const x of mov) for (const y of mov) { if (x[1] !== y[1] || x[2] <= y[2]) continue; const a = own[x[0]], b = own[y[0]]; if (a === b || L[b].total + x[2] - y[2] > edtCap(pb.tch[b])) continue;
+      const v = val(L[a]) + val(L[b]); rem(a, x[2]); rem(b, y[2]); add(a, y[2]); add(b, x[2]); if (val(L[a]) + val(L[b]) < v - 1e-6) { own[x[0]] = b; own[y[0]] = a; ch = true; } else { rem(a, y[2]); rem(b, x[2]); add(a, x[2]); add(b, y[2]); } } }
+  return own;
+}
+</script>
+<script>
+{
+const VERSION='4.1';
+const $=i=>document.getElementById(i),esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let lang='ar';const L=(a,f)=>lang==='ar'?a:f;
+const SUB={AR:['العربية','Arabe','#DDEBF7'],FR:['الفرنسية','Francais','#E2EFDA'],ANG:['الإنجليزية','Anglais','#FCE4D6'],PH:['الفلسفة','Philosophie','#E4DFEC'],IR:['التربية الإسلامية','Instr. religieuse','#D5EBD0'],IC:['التربية المدنية','Instr. civique','#F4E6D0'],MATH:['الرياضيات','Mathematiques','#FFF2CC'],PC:['الفيزياء والكيمياء','Physique-Chimie','#D3DDF3'],SN:['العلوم الطبيعية','Sciences naturelles','#D0F0E0'],HG:['التاريخ والجغرافيا','Histoire-Geo','#F8DCE4'],INFO:['المعلوماتية والتكنولوجيا','Informatique-Techno','#E0E0F8'],LEG:['التشريع','Legislation','#EBDCD2'],EPS:['الرياضة البدنية','Educ. physique','#E8E8E8']};
+Object.assign(SUB.FR,{1:'Français'});SUB.MATH[1]='Mathématiques';SUB.LEG[1]='Législation';SUB.HG[1]='Histoire-Géo';SUB.EPS[1]='Éduc. physique';
+const SS=Object.keys(SUB),sn=s=>SUB[s][lang==='ar'?0:1];
+const DAY=()=>lang==='ar'?['الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت']:['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
+// Horaires officiels : college 2026 (1AS-3AS) et tableau DES (5e-7e). Ordre = SS
+const OFF={'1AS':[5,5,3,0,4,1,6,0,2,2,1,0,1],'2AS':[5,4,3,0,4,1,6,1,2,2,1,0,1],'3AS':[5,4,3,0,4,1,6,1,2,2,1,0,1],
+'5A':[5,5,3,2,2,1,3,2,2,4,0,0,2],'5C':[3,3,2,2,2,1,6,5,3,2,0,0,2],'5D':[3,3,2,2,2,1,4,5,5,2,0,0,2],'5O':[4,2,2,3,4,1,2,2,2,2,0,5,2],
+'6A':[5,5,3,4,2,1,2,2,2,4,0,0,2],'6C':[2,2,2,2,2,1,7,6,3,2,0,0,2],'6D':[2,2,2,2,2,1,5,5,6,2,0,0,2],'6O':[5,2,2,4,3,1,2,2,2,2,0,4,2],
+'7A':[6,6,3,6,2,0,2,0,0,4,0,0,2],'7C':[3,3,2,0,2,0,8,7,4,0,0,0,2],'7D':[3,3,2,0,2,0,5,7,7,0,0,0,2],'7O':[6,2,0,4,4,0,2,0,2,3,0,6,2]};
+const ROLE={de:['مدير الدروس','Directeur des études'],su:['مراقب ساحة','Surveillant'],au:['مهمة إدارية أخرى','Autre fonction administrative']},rn=k=>ROLE[k][lang==='ar'?0:1],MAXDEF={de:6,su:12,au:6}; // maximum d'heures par fonction
+
+const LV=Object.keys(OFF),KEY='bulletin07_edt_v1';
+const blank=()=>({v:1,school:'',year:'2026-2027',cl:{},hours:{},eps:false,DH:[6,6,6,6,4,4],tch:[],nid:1,res:null});
+let S,step=1,view='t',pick='',busy=false,cancel=false,prog=0,note='',ask=false,dl=null;
+function sample(){const s=blank();Object.assign(s.cl,{'1AS':2,'2AS':1,'3AS':1,'5D':1,'6D':1,'6A':1,'7A':1});S=s;const n={AR:5,FR:3,ANG:3,PH:2,IR:2,IC:3,MATH:5,PC:3,SN:3,HG:3,INFO:1};for(const k in n)setN(k,n[k]);auto();s.demo=1;return s}
+const h=(l,s)=>s==='EPS'&&!S.eps?0:(S.hours[l]?.[s]??OFF[l][SS.indexOf(s)]);
+// heures d'une classe : heure isolee d'une matiere de 5 ou 7 h supprimee si le directeur l'a choisi pour CETTE classe
+const isOdd=(l,s)=>[5,7].includes(h(l,s)),hc=(id,s)=>{const l=id.split('#')[0],v=h(l,s);return v-(isOdd(l,s)&&S.cut?.[id+'|'+s]?1:0)};
+// matieres essentielles par filiere (placees le matin en priorite)
+const ESS={AS:['MATH','AR'],C:['MATH','PC'],D:['SN','PC'],A:['AR','PH'],O:['AR','IR']},essOf=l=>ESS[l.slice(1)]||[];
+const classes=()=>LV.flatMap(l=>Array.from({length:S.cl[l]||0},(_,i)=>({id:l+'#'+(i+1),l,name:S.cl[l]>1?l+'-'+(i+1):l,ess:essOf(l),needs:Object.fromEntries(SS.map(s=>[s,hc(l+'#'+(i+1),s)]).filter(x=>x[1]>0))})));
+const cname=id=>{const [l,i]=id.split('#');return (S.cl[l]||0)>1?l+'-'+i:l};
+const demand=()=>{const d={};for(const c of classes())for(const s in c.needs)d[s]=(d[s]||0)+c.needs[s];return d};
+const nOf=s=>S.tch.filter(t=>t.it[0].s===s).length;
+function setN(s,n){while(nOf(s)<n){const t={id:S.nid++,name:'',off:[],it:[{s,c:[]}]};let k=-1;S.tch.forEach((x,i)=>{if(SS.indexOf(x.it[0].s)<=SS.indexOf(s))k=i});S.tch.splice(k+1,0,t)}while(nOf(s)>n){const a=S.tch.filter(t=>t.it[0].s===s),t=a.findLast(x=>!x.name)||a.at(-1);S.tch.splice(S.tch.indexOf(t),1)}}
+const tn=t=>t.name.trim()||sn(t.it[0].s)+' '+(S.tch.filter(x=>x.it[0].s===t.it[0].s).indexOf(t)+1);
+function prune(){const ok=new Set(classes().flatMap(c=>Object.keys(c.needs).map(s=>c.id+'|'+s))),seen=new Set();for(const t of S.tch)for(const i of t.it)i.c=i.c.filter(c=>{const k=c+'|'+i.s;if(!ok.has(k)||seen.has(k))return false;seen.add(k);return true})}
+function pb(){const own={};S.tch.forEach((t,k)=>t.it.forEach(i=>i.c.forEach(c=>own[c+'|'+i.s]=k)));return{DH:S.DH,cls:classes(),tch:S.tch,own,tri:false}}
+function missing(){const p=pb();return p.cls.flatMap(c=>Object.keys(c.needs).filter(s=>p.own[c.id+'|'+s]==null).map(s=>[c,s]))}
+function auto(){const p=pb(),o=edtAssign(p,(t,s)=>S.tch[t].it.some(i=>i.s===s));for(const k in o)if(p.own[k]==null){const[c,s]=k.split('|');S.tch[o[k]].it.find(i=>i.s===s).c.push(c)}const ord=p.cls.map(c=>c.id);S.tch.forEach(t=>t.it.forEach(i=>i.c.sort((a,b)=>ord.indexOf(a)-ord.indexOf(b))))}
+function after(){const n=missing().length;note=n?L('بقيت '+n+' حصص لا يسعها سقف ساعات الأساتذة المتاحين. زد عدد أساتذة المادة أو ارفع السقف.',n+' affectation(s) ne tiennent pas dans les maximums. Ajoutez un enseignant ou relevez un maximum.'):''}
+// matieres de 5 h ou 7 h : l'etablissement peut supprimer l'heure isolee
+const odd=()=>SS.map(s=>[s,classes().filter(c=>isOdd(c.l,s))]).filter(x=>x[1].length);
+function setOdd(id,s,cut){S.cut=S.cut||{};if(cut)S.cut[id+'|'+s]=1;else delete S.cut[id+'|'+s]}
+// anciennes versions : heure supprimee pour tout le niveau -> converti par classe
+function mig(){for(const l in S.hours)for(const s in S.hours[l]){const o=OFF[l][SS.indexOf(s)];if([5,7].includes(o)&&S.hours[l][s]===o-1){delete S.hours[l][s];for(let i=1;i<=(S.cl[l]||0);i++)setOdd(l+'#'+i,s,true)}}}
+const oddBox=()=>{const a=odd();return a.length?`<h3>${L('المواد ذات 5 أو 7 ساعات','Matières de 5 h ou 7 h')}</h3><p>${L('يمكن إلغاء الساعة المنفردة في قسم دون آخر، حسب ظروف الأساتذة. اضغط على القسم لتحويل 5 إلى 4، أو 7 إلى 6. الأزرق يعني أن الساعة ملغاة في هذا القسم.','L’heure isolée peut être supprimée dans une classe et gardée dans une autre. Touchez une classe pour passer de 5 à 4 h ou de 7 à 6 h. En bleu : heure supprimée dans cette classe.')}</p><div class="row"><button id="cutall">${L('إلغاء الساعة المنفردة في كل الأقسام','Supprimer l’heure isolée partout')}</button><button id="cutno">${L('الإبقاء على الساعات الرسمية','Garder les heures officielles')}</button></div>${a.map(([s,cs])=>`<div class="ch"><span>${sn(s)}</span>${cs.map(c=>{const v=hc(c.id,s),x=v<h(c.l,s);return `<button id="k-${c.id.replace('#','_')}-${s}" data-k="${c.id}|${s}" aria-pressed="${x}" style="direction:inherit">${bd(c.name)}: ${v} ${L('س','h')}</button>`}).join('')}</div>`).join('')}`:''};
+const load=t=>t.it.reduce((a,i)=>a+i.c.reduce((b,c)=>b+hc(c,i.s),0),0);
+// garde le plus d'heures possible sous le plafond et confie le reste aux collegues
+function lighten(t){const a=t.it.flatMap(i=>i.c.map(c=>[i,c,hc(c,i.s)]));let best=[0,0];const N=Math.min(a.length,16);for(let m=0;m<1<<N;m++){let s=0;for(let k=0;k<N;k++)if(m>>k&1)s+=a[k][2];if(s<=t.max&&s>best[0])best=[s,m]}
+ const out=a.filter((_,k)=>!(k<N&&best[1]>>k&1));out.forEach(([i,c])=>i.c.splice(i.c.indexOf(c),1));const old=t.max;t.max=load(t);auto();t.max=old}
+// enseignants dont les heures imposent plus de 3 jours
+function forced(){const p=pb(),l=edtLoads(p);return S.tch.map((t,k)=>{if(!l[k].total||edtMinDays(p,k,l[k].list,l[k].total)<=EDT_MAXJ)return'';const m=Math.max(...l[k].list);
+ return tn(t)+' ('+(l[k].total>18?l[k].total+' '+L('ساعة','h'):edtNd(p,m)>EDT_MAXJ?L('مادة من '+m+' ساعات في قسم واحد','matière de '+m+' h dans une classe'):L('أيامه المتاحة قليلة','peu de jours disponibles'))+')'}).filter(Boolean)}
+const opts=()=>{const f=forced();return `${f.length?`<div class="msg ${f.length>2?'e':''}">${L('ساعاتهم تفرض أكثر من 3 أيام','Leurs heures imposent plus de 3 jours')}: <b>${f.length}</b><ul>${f.slice(0,8).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${L('مادة 7 ساعات تحتاج 4 أيام لأنها لا تتكرر في اليوم نفسه. إذا كانت مؤسستك تلغي الساعة السابعة، فاختر 6 في خطوة الأقسام. ولغير ذلك: اضغط «إعادة توزيع كل الأقسام» في خطوة الأسماء، أو زد أستاذا.','Pour en réduire le nombre : une matière de 7 h exige 4 jours ; si votre établissement supprime la 7e heure, choisissez 6 h à l’étape Classes. Sinon « Tout redistribuer » à l’étape Noms, ou ajoutez un enseignant.')}</div>`:''}`};
+function problems(){const E=[],p=pb(),week=S.DH.reduce((a,b)=>a+b,0);
+ if(!p.cls.length)E.push(L('لم تحدد أي قسم.','Aucune classe définie.'));
+ for(const c of p.cls){const v=Object.values(c.needs),t=v.reduce((a,b)=>a+b,0),bl=v.reduce((a,b)=>a+(b>>1),0)+Math.ceil(v.filter(x=>x%2).length/2);if(t>week||bl>week/2)E.push(L(`ساعات القسم ${c.name} (${t}) أكبر من ساعات الأسبوع (${week}).`,`Classe ${c.name} : ${t} h dépassent la semaine (${week} h).`));
+  for(const s in c.needs)if(Math.ceil(c.needs[s]/2)>S.DH.filter(x=>x).length)E.push(L(`${sn(s)} في ${c.name}: ساعات أكثر من أيام الأسبوع.`,`${sn(s)} en ${c.name} : trop d'heures.`))}
+ const m=missing();if(m.length){const g={};m.forEach(([c,s])=>(g[s]=g[s]||[]).push(c.name));for(const s in g)E.push(L(`${sn(s)}: بلا أستاذ في ${g[s].join('، ')}.`,`${sn(s)} : sans enseignant en ${g[s].join(', ')}.`))}
+ const ld=edtLoads(p);S.tch.forEach((t,k)=>{if(ld[k].total>edtCap(t))E.push(L(`${tn(t)} (${rn(t.role)}): له ${ld[k].total} ساعة والحد ${t.max}.`,`${tn(t)} (${rn(t.role)}) : ${ld[k].total} h pour un maximum de ${t.max} h.`));if(ld[k].total&&edtMinDays(p,k,ld[k].list,ld[k].total)>6)E.push(L(`${tn(t)}: ${ld[k].total} ساعة لا تتسع لها أيامه المتاحة.`,`${tn(t)} : ${ld[k].total} h ne tiennent pas dans ses jours disponibles.`))});return E}
+/* ---- Liaison avec le serveur Apps Script (absente si la page est ouverte seule) ---- */
+// ADRESSE DU SERVEUR : coller ici l'adresse /exec du deploiement Apps Script
+const API='https://script.google.com/macros/s/AKfycbzGkAZE0fmerv5yGD-LAWwevYKKg8YpznIguPBqjsz42Apg6_7y2rpsK1y0-dCzguLa/exec';
+const GS=window.google?.script?.run,REMOTE=!GS&&/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(API),N={on:!!GS||REMOTE,scr:'login',code:'',id:'',rev:0,admin:false,list:[],dirty:false,busy:false,wait:false,msg:'',conf:false,newc:'',timer:0,q:''};
+const call=(f,...a)=>GS?new Promise((ok,no)=>GS.withSuccessHandler(ok).withFailureHandler(no)[f](...a)):fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({f,a})}).then(r=>{if(!r.ok)throw Error('http');return r.json()}).then(o=>{if(o.e)throw Error(o.e);return o.v});
+const ERR=e=>({code:L('الرمز غير صحيح.','Code incorrect.'),nom:L('اكتب اسم المؤسسة كاملا.','Saisissez le nom complet.'),existe:L('هذه المؤسسة مسجلة من قبل. ادخل برمزها، أو اطلب رمزا جديدا من صاحب التطبيق.','Établissement déjà inscrit. Entrez avec son code ou demandez-en un nouveau au responsable.'),ferme:L('التسجيل مغلق حاليا. اتصل بصاحب التطبيق.','Les inscriptions sont fermées. Contactez le responsable.'),suspendu:L('هذا الحساب موقوف. اتصل بصاحب التطبيق.','Compte suspendu. Contactez le responsable.'),taille:L('البيانات كبيرة جدا.','Données trop volumineuses.')})[e]||L('تعذر الاتصال. أعد المحاولة.','Connexion impossible. Réessayez.');
+function sv(){const e=$('sv');e.textContent=!N.on||N.scr?'':N.err?N.err:N.dirty||N.busy?L('جار الحفظ…','Enregistrement…'):L('محفوظ','Enregistré')}
+function push(){if(!N.on||N.scr)return;N.dirty=true;N.err='';sv();clearTimeout(N.timer);N.timer=setTimeout(send,1500)}
+async function send(f){if(!N.dirty||N.busy||N.conf&&!f)return;N.busy=true;N.dirty=false;clearTimeout(N.timer);const id=N.id;sv();
+ try{const o=await call('apiEnregistrer',N.code,id,N.rev,JSON.stringify(S),!!f);if(id!==N.id)return;
+  if(o.conflit){N.conf=true;N.dirty=true;N.err=L('غير محفوظ','Non enregistré');render()}else if(o.erreur&&o.erreur!=='occupe'){N.dirty=true;N.err=ERR(o.erreur)}else if(o.erreur)throw 0;else{N.rev=o.rev;N.conf=false;N.err=''}}
+ catch(e){if(id===N.id){N.dirty=true;N.err=L('غير محفوظ، سأعيد المحاولة','Non enregistré, nouvel essai…');N.timer=setTimeout(send,8000)}}
+ finally{N.busy=false;sv();if(N.dirty&&!N.err)N.timer=setTimeout(send,1500)}}
+async function flush(){for(let i=0;i<40&&(N.dirty||N.busy);i++){if(N.err)return false;send();await new Promise(r=>setTimeout(r,300))}return !N.dirty}
+addEventListener('beforeunload',e=>{if(N.on&&(N.dirty||N.busy))e.preventDefault()});
+function keep(c){try{c?localStorage.setItem('edt_code',c):localStorage.removeItem('edt_code')}catch(e){}}
+function enter(o){N.id=o.id;N.rev=o.rev;N.dirty=N.busy=N.conf=false;N.err='';let d=null;try{d=JSON.parse(o.donnees)}catch(e){}
+ if(o.donnees&&!valid(d)){N.msg=L('بيانات هذه المؤسسة تالفة. اتصل بصاحب التطبيق.','Données illisibles. Contactez le responsable.');return}
+ S=d||blank();if(!d)S.school=o.nom;chk();N.scr='';N.msg='';step=S.res?4:1;note='';pick='';view='t';ask=false}
+async function login(c){N.wait=true;N.msg='';render();try{const o=await call('apiOuvrir',c);if(o.erreur){N.msg=ERR(o.erreur);if(o.erreur==='code'||o.erreur==='suspendu')keep('');N.scr='login'}else{N.code=c;keep(c);if(o.role==='admin'){N.admin=true;adm(o)}else enter(o)}}catch(e){N.msg=ERR()}N.wait=false;render()}
+function adm(o){N.list=o.liste;N.open=o.inscription;N.scr='admin'}
+async function act(a,id){N.wait=true;N.msg=N.newc='';render();try{const o=await call('apiAdmin',N.code,a,id);if(o.erreur)N.msg=ERR(o.erreur);else if(o.role==='admin')adm(o);else if(o.code){N.newc=o.code;N.newn=N.list.find(x=>x.id===id)?.nom}else enter(o)}catch(e){N.msg=ERR()}N.wait=false;render();scrollTo(0,0)}
+const date=m=>m?new Date(m).toLocaleDateString('fr-FR'):'-';
+function rows(){const q=N.q.trim().toLowerCase(),a=N.list.filter(x=>(x.nom+' '+x.ville+' '+x.contact).toLowerCase().includes(q)).sort((x,y)=>y.modif-x.modif);
+ return a.slice(0,200).map((x,i)=>`<div class="ec"><b>${esc(x.nom)}</b> ${esc(x.ville)}${x.statut==='actif'?'':` <span style="color:var(--red)">(${L('موقوفة','suspendu')})</span>`}<div class="mut">${x.classes} ${L('قسما','classes')} · ${x.ens} ${L('أستاذا','enseignants')} · ${x.tableau?L('الجدول جاهز','tableau prêt'):L('دون جدول','sans tableau')} · ${L('آخر تعديل','modifié le')} ${bd(date(x.modif))}${x.contact?' · '+esc(x.contact):''}</div><div class="row" style="margin:8px 0 0"><button class="p" data-adm="ouvrir" data-id="${esc(x.id)}">${L('فتح','Ouvrir')}</button><button data-adm="code" data-id="${esc(x.id)}">${L('رمز جديد','Nouveau code')}</button><button data-adm="statut" data-id="${esc(x.id)}">${x.statut==='actif'?L('إيقاف','Suspendre'):L('تفعيل','Réactiver')}</button></div></div>`).join('')+(a.length>200?`<p class="mut">${L('تظهر أول 200 مؤسسة. استعمل البحث.','200 premiers affichés. Utilisez la recherche.')}</p>`:a.length?'':`<p class="mut">${L('لا توجد مؤسسات.','Aucun établissement.')}</p>`)}
+function gate(){const m=`<div role="status">${N.msg?`<div class="msg e">${esc(N.msg)}</div>`:''}</div>`;
+ if(N.wait)return `<p>${L('لحظة من فضلك…','Un instant…')}</p>`;
+ if(N.scr==='admin')return `<h2>${L('المؤسسات المسجلة','Établissements inscrits')}: ${N.list.length}</h2>${m}${N.newc?`<div class="msg k">${L('الرمز الجديد لمؤسسة','Nouveau code de')} <b>${esc(N.newn)}</b> (${L('يلغي القديم ولن يظهر مرة أخرى','remplace l’ancien, affiché une seule fois')}):<div class="code">${esc(N.newc)}</div></div>`:''}<label class="chk"><input type="checkbox" id="insc" ${N.open?'checked':''}>${L('السماح بتسجيل مؤسسات جديدة','Autoriser les nouvelles inscriptions')}</label><div class="row"><label>${L('بحث','Recherche')}<input type="text" id="q" value="${esc(N.q)}" autocomplete="off"></label><button id="ref">${L('تحديث','Actualiser')}</button></div><div id="rows">${rows()}</div>`;
+ if(N.scr==='fresh')return `<div class="gate"><h2>${L('تم تسجيل مؤسستك','Établissement inscrit')}</h2><p>${L('هذا رمزك السري. اكتبه أو صوره الآن، فبه تعود إلى جداولك من أي جهاز، ولن يظهر مرة أخرى.','Voici votre code secret. Notez-le maintenant : il ouvre vos tableaux depuis tout appareil et ne sera plus affiché.')}</p><div class="code">${esc(N.newc)}</div><button class="p" id="okc">${L('حفظت الرمز، لنبدأ','Code noté, commencer')}</button></div>`;
+ if(N.scr==='reg')return `<form class="gate" id="freg"><h2>${L('تسجيل مؤسسة جديدة','Inscrire un établissement')}</h2>${m}<label>${L('اسم المؤسسة','Nom de l’établissement')}<input type="text" id="rn" maxlength="100" required></label><label>${L('المدينة','Ville')}<input type="text" id="rv" maxlength="60"></label><label>${L('اسم المدير أو هاتفه (اختياري)','Directeur ou téléphone (facultatif)')}<input type="text" id="rc" maxlength="100"></label><p class="mut" style="margin:0">${L('تحفظ بيانات المؤسسة وأسماء أساتذتها عند صاحب التطبيق، ويمكنه الاطلاع عليها.','Les données et les noms des enseignants sont conservés par le responsable de l’application, qui peut les consulter.')}</p><button class="p">${L('تسجيل','Inscrire')}</button><button type="button" id="tolog">${L('رجوع','Retour')}</button></form>`;
+ return `<form class="gate" id="flog"><h2>${L('دخول المؤسسة','Accès de l’établissement')}</h2>${m}<label>${L('رمز المؤسسة','Code de l’établissement')}<input type="text" id="lc" dir="ltr" autocomplete="off" autocapitalize="characters" spellcheck="false" required></label><button class="p">${L('دخول','Entrer')}</button><button type="button" id="toreg">${L('مؤسسة جديدة؟ سجلها هنا','Nouvel établissement ? Inscrivez-le ici')}</button></form>`}
+document.addEventListener('submit',async e=>{e.preventDefault();if(e.target.id==='flog')login($('lc').value.toUpperCase().replace(/[^A-Z0-9]/g,''));
+ if(e.target.id==='freg'){const a=[$('rn').value,$('rv').value,$('rc').value];N.wait=true;N.msg='';render();try{const o=await call('apiInscrire',...a);if(o.erreur)N.msg=ERR(o.erreur);else{N.newc=o.code;N.scr='fresh'}}catch(x){N.msg=ERR()}N.wait=false;render();if(N.scr==='reg'&&$('rn')){$('rn').value=a[0];$('rv').value=a[1];$('rc').value=a[2]}}});
+function save(){if(N.on)return push();try{localStorage.setItem(KEY,JSON.stringify({S,lang,step}))}catch(e){}}
+function touch(){S.res=null;delete S.demo;save()}
+const num=(id,v,lab,sub,on)=>`<div class="st ${on?'on':''}"><b>${lab}</b>${sub?`<span class="mut">${sub}</span>`:''}<div class="num"><button id="m-${id}" data-n="${id}" data-d="-1" aria-label="- ${id}" ${v?'':'disabled'}>−</button><output>${v}</output><button id="p-${id}" data-n="${id}" data-d="1" aria-label="+ ${id}">+</button></div></div>`;
+const foot=()=>`<div class="ft">${step>1?`<button data-go="${step-1}">${L('السابق','Précédent')}</button>`:'<span></span>'}${step<4?`<button class="p" data-go="${step+1}">${L('التالي','Suivant')}</button>`:''}</div>`;
+const bd=x=>`<bdi dir="ltr">${esc(x)}</bdi>`;
+function render(){
+ const f=document.activeElement?.id;document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+ $('lang').textContent=L('Français','العربية');
+ const G=N.on&&N.scr;document.querySelector('nav').hidden=!!G;$('out').hidden=!N.on||!N.code;$('out').textContent=L('خروج','Quitter');$('back').hidden=!N.on||!N.admin||!!G;$('back').textContent=L('كل المؤسسات','Tous les établissements');sv();if(G){$('main').innerHTML=gate();return}
+ $('nav').innerHTML=[L('الأقسام','Classes'),L('عدد الأساتذة','Nombre'),L('الأسماء','Noms'),L('الجدول','Résultat')].map((x,i)=>`<button id="nav${i+1}" data-go="${i+1}" ${step===i+1?'aria-current="step"':''} ${busy?'disabled':''}>${i+1}. ${x}</button>`).join('');
+ $('main').innerHTML=(N.conf?`<div class="msg e">${L('عدلت هذه المؤسسة من جهاز آخر. أي نسخة نعتمد؟','Cet établissement a été modifié depuis un autre appareil. Quelle version garder ?')}<div class="row" style="margin:8px 0 0"><button id="cre">${L('النسخة الأخرى','L’autre version')}</button><button id="cmi">${L('نسختي هذه','La mienne')}</button></div></div>`:'')+[v1,v2,v3,v4][step-1]()+(busy?'':foot());if(f)$(f)?.focus({preventScroll:true});
+}
+function v1(){const cs=classes(),used=LV.filter(l=>S.cl[l]);return `${S.demo?`<div class="msg">${L('هذا مثال من 8 أقسام للتجربة. عدله أو ابدأ من جديد.','Exemple de 8 classes pour essayer. Modifiez-le ou repartez de zéro.')}</div>`:''}
+<h2>${L('المؤسسة وأقسامها','L’établissement et ses classes')}</h2><div class="row"><label>${L('اسم المؤسسة','Nom de l’établissement')}<input type="text" id="school" value="${esc(S.school)}" autocomplete="off"></label><label>${L('السنة الدراسية','Année scolaire')}<input type="text" id="year" value="${esc(S.year)}" dir="ltr" autocomplete="off"></label></div>
+<h3>${L('عدد الأقسام في كل مستوى','Nombre de classes par niveau')} (${L('المجموع','total')} ${cs.length})</h3><div class="g">${LV.map(l=>num('c-'+l,S.cl[l]||0,bd(l),'',S.cl[l])).join('')}</div>
+<label class="chk"><input type="checkbox" id="eps" ${S.eps?'checked':''}>${L('تدرس الرياضة البدنية في المؤسسة','L’éducation physique est enseignée')}</label>
+${oddBox()}<details id="dh" ${S.oh?'open':''}><summary>${L('تعديل الساعات والدوام (الأرقام الرسمية جاهزة)','Modifier les heures (valeurs officielles déjà remplies)')}</summary>
+<p class="mut">${L('ساعات كل مادة في الأسبوع حسب المستوى.','Heures par semaine, par matière et par niveau.')}</p><div class="scroll"><table class="hrs"><tr><th>${L('المادة','Matière')}</th>${used.map(l=>`<th>${bd(l)}</th>`).join('')}</tr>${SS.filter(s=>s!=='EPS'||S.eps).map(s=>`<tr><th>${sn(s)}</th>${used.map(l=>`<td><input type="number" min="0" max="12" id="h-${l}-${s}" data-h="${l}|${s}" value="${h(l,s)}" aria-label="${s} ${l}"></td>`).join('')}</tr>`).join('')}<tr><th>${L('المجموع','Total')}</th>${used.map(l=>`<th>${SS.reduce((a,s)=>a+h(l,s),0)}</th>`).join('')}</tr></table></div>
+<h3>${L('ساعات الدوام في اليوم (ابتداء من 8)','Heures de cours par jour (à partir de 8h)')}</h3><div class="g">${DAY().map((d,i)=>`<label>${d}<select id="d-${i}" data-day="${i}" style="width:100%">${[0,2,4,6,8].map(v=>`<option ${S.DH[i]===v?'selected':''}>${v}</option>`).join('')}</select></label>`).join('')}</div></details>
+<div class="row"><button id="exp">${N.on?L('نسخة احتياطية في ملف','Copie de secours'):L('حفظ نسخة في ملف','Enregistrer dans un fichier')}</button><button id="imp">${L('فتح نسخة محفوظة','Ouvrir un fichier')}</button>${N.on?'':ask?`<span>${L('حذف كل البيانات؟','Tout effacer ?')}</span><button id="yes" style="color:var(--red)">${L('نعم، احذف','Oui, effacer')}</button><button id="no">${L('لا','Non')}</button>`:`<button id="new">${L('مؤسسة جديدة','Nouvel établissement')}</button>`}</div><p class="mut" role="status">${esc(note)}</p>`}
+function v2(){const d=demand(),ks=SS.filter(s=>d[s]);return `<h2>${L('عدد أساتذة كل مادة','Nombre d’enseignants par matière')}</h2><p>${L('الأستاذ الذي يدرس مادتين يحسب مرة واحدة في مادته الأساسية، ثم تضاف مادته الثانية في الخطوة التالية.','Un enseignant de deux matières se compte une seule fois, dans sa matière principale ; la seconde s’ajoute à l’étape suivante.')}</p>
+${ks.length?`<div class="g w">${ks.map(s=>{const n=nOf(s);return num('t-'+s,n,sn(s),`${d[s]} ${L('ساعة','h')}${n?` · ${L('المعدل','moyenne')} ${(d[s]/n).toFixed(1)} ${L('للأستاذ','h/ens.')}`:` · ${L('بلا أستاذ','aucun enseignant')}`}`,n)}).join('')}</div><p><b>${S.tch.length}</b> ${L('أستاذا لـ','enseignants pour')} <b>${classes().length}</b> ${L('أقسام','classes')}</p>`:`<div class="msg e">${L('حدد الأقسام أولا.','Définissez d’abord les classes.')}</div>`}`}
+function v3(){const cs=classes(),p=pb(),m=missing(),d=demand(),tot=Object.values(p.own).length;return `<h2>${L('أسماء الأساتذة وأقسامهم','Noms et classes des enseignants')}</h2><p>${L('اكتب الاسم ثم اضغط على الأقسام التي يدرسها. القسم المتقطع الإطار عند أستاذ آخر، والضغط عليه ينقله. وإذا كان الأستاذ مدير دروس أو مراقبا، فاختر منصبه وحدد أقصى ساعاته.','Saisissez le nom puis touchez ses classes. Une classe en pointillés appartient à un collègue : la toucher la transfère. Pour un directeur des études ou un surveillant, choisissez sa fonction et son maximum d’heures.')}</p>
+<div class="msg ${m.length?'e':'k'}">${m.length?`${L('حصص بلا أستاذ','Affectations manquantes')}: <b>${m.length}</b> / ${m.length+tot}`:L('كل المواد لها أساتذة في كل الأقسام.','Toutes les matières ont un enseignant.')}<div class="row" style="margin:8px 0 0">${m.length?`<button class="p" id="auto">${L('توزيع الباقي تلقائيا','Répartir le reste automatiquement')}</button>`:''}${S.tch.filter(t=>load(t)>edtCap(t)).length?`<button class="p" id="lall">${L('تخفيف ساعات كل الإداريين','Alléger tous les administratifs')}</button>`:''}<button id="redo">${L('إعادة توزيع كل الأقسام','Tout redistribuer')}</button><button id="clr">${L('إفراغ التوزيع','Vider la répartition')}</button></div><span role="status">${esc(note)}</span></div>
+${S.tch.map((t,k)=>`<section class="t"><div class="hd"><input type="text" id="n-${t.id}" data-name="${t.id}" value="${esc(t.name)}" placeholder="${esc(tn({...t,name:''}).replace(/ 0$/,'')+' '+(S.tch.filter(x=>x.it[0].s===t.it[0].s).indexOf(t)+1))}" aria-label="${L('الاسم','Nom')}" autocomplete="off"><b ${load(t)>edtCap(t)?'style="color:var(--red)"':''}>${load(t)}${t.role?' / '+t.max:''} ${L('س','h')}</b></div>
+<div class="row" style="margin:8px 0 0"><select id="r-${t.id}" data-r="${t.id}" aria-label="${L('المنصب','Fonction')}"><option value="">${L('أستاذ عادي','Enseignant ordinaire')}</option>${Object.keys(ROLE).map(k=>`<option value="${k}" ${t.role===k?'selected':''}>${rn(k)}</option>`).join('')}</select>${t.role?`<span style="display:flex;gap:8px;align-items:center">${L('أقصى ساعات في الأسبوع','Maximum d’heures par semaine')} <input type="number" min="0" max="32" id="q-${t.id}" data-q="${t.id}" value="${t.max}" style="width:76px"></span>`:''}${load(t)>edtCap(t)?`<button class="p" id="l-${t.id}" data-l="${t.id}">${L('نقل الساعات الزائدة إلى زملائه','Confier le surplus à ses collègues')}</button>`:''}</div>
+${t.it.map((i,j)=>`<div class="ch"><span>${sn(i.s)}${j?`<button class="x" id="x-${t.id}-${j}" data-x="${t.id}|${j}" aria-label="${L('حذف المادة','Retirer')}">×</button>`:''}</span>${cs.filter(c=>c.needs[i.s]).map(c=>{const o=p.own[c.id+'|'+i.s],me=i.c.includes(c.id);return `<button id="a-${t.id}-${i.s}-${c.id}" data-a="${t.id}|${j}|${c.id}" aria-pressed="${me}" class="${!me&&o!=null?'tk':''}" title="${!me&&o!=null?esc(tn(S.tch[o])):''}">${c.name}</button>`}).join('')}</div>`).join('')}
+<div class="row" style="margin:8px 0 0"><select id="s-${t.id}" data-s="${t.id}" aria-label="${L('مادة ثانية','Autre matière')}"><option value="">${L('+ إضافة مادة أخرى','+ ajouter une matière')}</option>${SS.filter(s=>d[s]&&!t.it.some(i=>i.s===s)).map(s=>`<option value="${s}">${sn(s)}</option>`).join('')}</select>
+<details style="flex:1 1 200px" ${t.off.length?'open':''}><summary>${L('أيام لا يستطيع العمل فيها','Jours indisponibles')}</summary><div class="ch off" style="margin:0">${DAY().map((x,i)=>`<button style="direction:inherit" id="o-${t.id}-${i}" data-o="${t.id}|${i}" aria-pressed="${t.off.includes(i)}">${x}</button>`).join('')}</div></details></div></section>`).join('')||`<div class="msg e">${L('حدد عدد الأساتذة أولا.','Indiquez d’abord le nombre d’enseignants.')}</div>`}`}
+const hh=i=>(8+i)+'-'+(9+i);
+function grid(cells,fn){const mx=Math.max(...S.DH);let o=`<table class="tt"><tr><th>${L('اليوم','Jour')}</th>${Array.from({length:mx},(_,i)=>`<th>${bd(hh(i))}</th>`).join('')}</tr>`;DAY().forEach((d,k)=>{if(!S.DH[k])return;o+=`<tr><th>${d}</th>`;for(let i=0;i<mx;i++){const c=cells.find(x=>x.d===k&&x.h===i);if(c){o+=`<td colspan="${c.n}" style="background:${SUB[c.s][2]}">${fn(c)}</td>`;i+=c.n-1}else o+=`<td class="${i<S.DH[k]?'':'no'}"></td>`}o+='</tr>'});return o+'</table>'}
+function v4(){const E=problems(),R=S.res;if(busy)return `<h2>${L('جار حساب الجدول…','Calcul en cours…')}</h2><p>${L('تستغرق المؤسسة الصغيرة حوالي دقيقتين، والكبيرة 5 إلى 10 دقائق. أبق الصفحة مفتوحة.','Une à deux minutes pour un petit établissement, plusieurs pour un grand. Gardez la page ouverte.')}</p><div class="bar"><i id="pr" style="width:${prog}%"></i></div><p class="mut" id="prt"></p><button id="stop">${L('إيقاف (يعتمد أفضل جدول وصل إليه)','Arrêter (garde le meilleur tableau trouvé)')}</button>`;
+ let o=`<h2>${L('الجدول الزمني','L’emploi du temps')}</h2>`;
+ if(E.length)return o+`<div class="msg e"><b>${L('أكمل هذه النقاط أولا:','À compléter d’abord :')}</b><ul>${E.slice(0,12).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${missing().length?`<button data-go="3">${L('فتح خطوة الأسماء','Ouvrir l’étape Noms')}</button>`:''}</div>`;
+ if(S.fail)o+=`<div class="msg e"><b>${L('لم أجد جدولا يحترم كل القواعد.','Aucun emploi du temps ne respecte toutes les règles.')}</b> ${L('خفف الضغط عن هؤلاء: أيام متاحة أكثر أو أقسام أقل، ثم أعد المحاولة.','Allégez ces enseignants (plus de jours ou moins de classes), puis réessayez.')}<ul>${S.fail.slice(0,8).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`;
+ if(!R)return o+`<p>${L('البيانات كاملة. اضغط لحساب جدول دون تعارض.','Les données sont complètes. Lancez le calcul.')}</p>${opts()}<button class="p" id="gen">${L('إنشاء الجدول','Générer l’emploi du temps')}</button>`;
+ const act=S.tch.map((t,k)=>k).filter(k=>R.some(x=>x.t===k)),cs=classes();if(view==='t'&&!act.includes(+pick)||pick==='')pick=view==='t'?act[0]:cs[0].id;if(view==='c'&&!cs.some(c=>c.id===pick))pick=cs[0].id;
+ const lt=edtLate(pb(),R),gp=edtGaps(pb(),R),w2=edtWait2(pb(),R),s1=edtSingle(pb(),R),gt=gp.reduce((a,b)=>a+b,0);
+ const days=act.map(k=>new Set(R.filter(x=>x.t===k).map(x=>x.d)).size);
+ o+=`<div class="msg k">${L('جدول كامل ودون تعارض','Complet et sans conflit')}: ${cs.length} ${L('أقسام','classes')}، ${act.length} ${L('أستاذا','enseignants')}. ${L('أيام العمل متتالية','Jours consécutifs')}: ${L('يومان أو أقل','2 jours ou moins')} <b>${days.filter(x=>x<3).length}</b>، ${L('3 أيام','3 jours')} <b>${days.filter(x=>x===3).length}</b>${days.some(x=>x>3)?`، ${L('أكثر من 3 أيام','plus de 3 jours')} <b>${days.filter(x=>x>3).length}</b> (${act.filter((k,i)=>days[i]>3).slice(0,8).map(k=>esc(tn(S.tch[k]))).join('، ')})`:''}.<br>${w2.some(x=>x)?`<b style="color:var(--red)">${L('أساتذة ينتظرون ساعتين أو أكثر','Enseignants qui attendent 2 h ou plus')}: ${w2.filter(x=>x).length}</b> (${w2.map((g,k)=>g?esc(tn(S.tch[k])):'').filter(Boolean).slice(0,8).join('، ')}). ${L('اضغط «تحسين هذا الجدول».','Touchez « Améliorer ce tableau ».')}`:`<b>${L('لا ينتظر أي أستاذ ساعتين بين حصصه.','Aucun enseignant n’attend 2 h entre ses cours.')}</b>`} ${gt?`${L('انتظار ساعة واحدة','Attentes d’une heure')}: ${gp.filter((g,k)=>g&&!w2[k]).length} ${L('أساتذة','enseignants')} (${gp.map((g,k)=>g&&!w2[k]?esc(tn(S.tch[k])):'').filter(Boolean).slice(0,10).join('، ')}).`:L('ولا ساعة واحدة.','Ni même une heure.')}<br>${s1.some(x=>x)?`${L('أيام فيها ساعة واحدة فقط','Jours avec une seule heure')}: <b>${s1.filter(x=>x).length}</b> (${s1.map((g,k)=>g?esc(tn(S.tch[k])):'').filter(Boolean).slice(0,8).join('، ')}). <span class="mut">${L('لا مفر منه للأستاذ الذي له قسم واحد من 5 ساعات (2+2+1)، إلا بإلغاء الساعة المنفردة.','Inévitable pour un enseignant qui n’a qu’une classe de 5 h (2+2+1), sauf en supprimant l’heure isolée.')}</span>`:`<b>${L('لا يأتي أي أستاذ لساعة واحدة في اليوم.','Aucun enseignant ne vient pour une seule heure.')}</b>`}<br>${lt.length?`${L('حصص مواد أساسية بعد 12','Séances de matières essentielles après 12 h')}: <b>${lt.length}</b> (${lt.slice(0,8).map(x=>sn(x.s)+' '+bd(cname(x.c))).join('، ')}${lt.length>8?'…':''}).`:`<b>${L('كل المواد الأساسية قبل الساعة 12.','Toutes les matières essentielles sont avant 12 h.')}</b>`} <span class="mut">${L('المواد الأساسية: الإعدادي الرياضيات والعربية، شعبة C الرياضيات والفيزياء، شعبة D العلوم والفيزياء، شعبة A العربية والفلسفة، شعبة O العربية والتربية الإسلامية.','Essentielles : collège maths et arabe, série C maths et physique, série D SN et physique, série A arabe et philosophie, série O arabe et instruction religieuse.')}</span></div>
+ <div class="row"><button class="p" id="pdfT">${L('PDF لكل الأساتذة','PDF de tous les enseignants')}</button><button id="pdfC">${L('PDF لكل الأقسام','PDF de toutes les classes')}</button><button id="imp2">${L('تحسين هذا الجدول','Améliorer ce tableau')}</button><button id="gen">${L('جدول آخر','Autre proposition')}</button></div>${opts()}<p class="mut" role="status" id="pn">${esc(note)}</p>
+ <div class="row"><select id="view" aria-label="${L('العرض','Vue')}"><option value="t" ${view==='t'?'selected':''}>${L('حسب الأستاذ','Par enseignant')}</option><option value="c" ${view==='c'?'selected':''}>${L('حسب القسم','Par classe')}</option></select>
+ <select id="pick" style="flex:1 1 180px" aria-label="${L('الاختيار','Choix')}">${view==='t'?act.map(k=>`<option value="${k}" ${k==pick?'selected':''}>${esc(tn(S.tch[k]))}</option>`).join(''):cs.map(c=>`<option value="${c.id}" ${c.id===pick?'selected':''}>${c.name}</option>`).join('')}</select><button id="pdf1">${L('PDF لهذا الجدول','PDF de ce tableau')}</button></div><div class="scroll">`;
+ return o+(view==='t'?grid(R.filter(x=>x.t==pick),c=>`<b>${bd(cname(c.c))}</b>${sn(c.s)}`):grid(R.filter(x=>x.c===pick),c=>`<b>${sn(c.s)}</b>${esc(tn(S.tch[c.t]))}`))+'</div>'}
+async function gen(from){from=Array.isArray(from)?from:undefined;const old=S.res;busy=true;cancel=false;prog=0;S.fail=null;note='';render();const p=pb();await new Promise(r=>setTimeout(r,30));
+ const r=await edtRun(p,{from,cancel:()=>cancel,tick:(f,n,g)=>{const e=$('pr');if(e){e.style.width=Math.round(f*100)+'%';$('prt').textContent=L('المحاولة','Essai')+' '+n+(g>=0?L(' - الجدول صحيح، وأحسنه الآن: المواد الأساسية صباحا ودون انتظار طويل. ساعات الفراغ الباقية: ',' - tableau valable, amélioration en cours (matières essentielles le matin, sans trous). Heures creuses restantes : ')+g:'')}return new Promise(q=>setTimeout(q,0))}},$('moteur').textContent);
+ busy=false;if(r.ok&&!edtCheck(p,r.cells).length)S.res=r.cells;else if(from)S.res=old;else if(!r.cancelled){S.res=null;S.fail=(r.bad||[]).map(k=>`${tn(S.tch[k])} (${load(S.tch[k])} ${L('س','h')})`)}save();render()}
+/* ---- PDF : chaque page est dessinee sur un canvas puis placee dans un PDF A4 paysage ---- */
+function page(title,sub,cells,fn){const W=1754,H=1240,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),ar=lang==='ar',F='"Segoe UI",Tahoma,"Noto Sans Arabic",Arial,sans-serif';
+ const txt=(s,X,Y,z,b,col,al,mw,dir)=>{x.direction=dir||(ar?'rtl':'ltr');x.textAlign=al||'center';x.textBaseline='middle';x.fillStyle=col||'#10131a';let q=z;do x.font=`${b?700:400} ${q}px ${F}`;while(mw&&x.measureText(s).width>mw&&--q>13);x.fillText(s,X,Y)};
+ x.fillStyle='#fff';x.fillRect(0,0,W,H);const M=70,R=W-M,st=ar?R:M,en=ar?M:R,A=ar?'right':'left',B=ar?'left':'right';
+ txt(S.school||'',st,75,32,1,'#10131a',A,900);if(S.year){txt(L('السنة الدراسية','Année scolaire')+' : \u2066'+S.year+'\u2069',en,75,26,0,'#10131a',B)}
+ txt(title,W/2,160,46,1,'#0b4f8a','center',1500);txt(sub,W/2,220,27,0,'#333','center',1560);
+ const ds=DAY().map((d,i)=>[d,i]).filter(d=>S.DH[d[1]]),mx=Math.max(...S.DH),y0=265,hd=60,rh=Math.min(130,(1090-y0-hd)/ds.length),dw=190,cw=(R-M-dw)/mx;
+ const cell=(i,n,y,hg,bg)=>{const X=ar?R-dw-(i+n)*cw:M+dw+i*cw,w=n*cw;x.fillStyle=bg;x.fillRect(X,y,w,hg);x.strokeStyle='#6b7480';x.lineWidth=2;x.strokeRect(X,y,w,hg);return[X+w/2,w]};
+ const dcell=(y,hg,bg)=>{const X=ar?R-dw:M;x.fillStyle=bg;x.fillRect(X,y,dw,hg);x.strokeStyle='#6b7480';x.lineWidth=2;x.strokeRect(X,y,dw,hg);return X+dw/2};
+ txt(L('اليوم','Jour'),dcell(y0,hd,'#0b4f8a'),y0+hd/2,27,1,'#fff');for(let i=0;i<mx;i++)txt(hh(i),cell(i,1,y0,hd,'#0b4f8a')[0],y0+hd/2,27,1,'#fff','center',0,'ltr');
+ ds.forEach(([d,k],r)=>{const y=y0+hd+r*rh;txt(d,dcell(y,rh,'#eef3f9'),y+rh/2,29,1);for(let i=0;i<mx;i++)cell(i,1,y,rh,i<S.DH[k]?'#fff':'#c9ced6');for(const e of cells.filter(z=>z.d===k)){const[X,w]=cell(e.h,e.n,y,rh,SUB[e.s][2]),f=fn(e);txt(f[0],X,y+rh*.36,34,1,'#10131a','center',w-16,f[2]);txt(f[1],X,y+rh*.7,25,0,'#10131a','center',w-16)}});
+ txt(L('توقيع المدير','Le Directeur'),ar?M+190:R-190,1150,28,1);return c}
+async function pdf(pages){const enc=new TextEncoder(),out=[],off=[];let len=0;const put=b=>{const u=typeof b==='string'?enc.encode(b):b;out.push(u);len+=u.length},obj=(n,s)=>{off[n]=len;put(n+' 0 obj\n');s();put('\nendobj\n')};
+ put('%PDF-1.4\n');const N=pages.length;obj(1,()=>put('<</Type/Catalog/Pages 2 0 R>>'));obj(2,()=>put(`<</Type/Pages/Count ${N}/Kids[${pages.map((_,i)=>3+3*i+' 0 R').join(' ')}]>>`));
+ for(let i=0;i<N;i++){const c=pages[i](),b=await new Promise(r=>c.toBlob(r,'image/jpeg',.9)),j=new Uint8Array(await b.arrayBuffer()),n=3+3*i,s='q 841.89 0 0 595.28 0 0 cm /I Do Q';
+  obj(n,()=>put(`<</Type/Page/Parent 2 0 R/MediaBox[0 0 841.89 595.28]/Resources<</XObject<</I ${n+1} 0 R>>>>/Contents ${n+2} 0 R>>`));
+  obj(n+1,()=>{put(`<</Type/XObject/Subtype/Image/Width ${c.width}/Height ${c.height}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${j.length}>>stream\n`);put(j);put('\nendstream')});
+  obj(n+2,()=>put(`<</Length ${s.length}>>stream\n${s}\nendstream`));c.width=0;const e=$('pn');if(e)e.textContent=L('تجهيز الصفحة','Page')+` ${i+1} / ${N}`;await new Promise(r=>setTimeout(r,0))}
+ const x=len,T=3+3*N;put(`xref\n0 ${T}\n0000000000 65535 f \n`);for(let i=1;i<T;i++)put(String(off[i]).padStart(10,'0')+' 00000 n \n');put(`trailer<</Size ${T}/Root 1 0 R>>\nstartxref\n${x}\n%%EOF`);return new Blob(out,{type:'application/pdf'})}
+async function give(blob,name){if(window.claude?.use){dl=dl||await claude.use('downloads');if(!dl)throw 0;await dl.save({filename:name,data:blob})}else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}}
+const pT=k=>()=>{const t=S.tch[k],c=S.res.filter(x=>x.t===k),by=t.it.filter(i=>i.c.length).map(i=>sn(i.s)).join(' + ');return page(L('جدول الأستاذ(ة): ','Emploi du temps : ')+tn(t),(t.role?rn(t.role)+'  -  ':'')+by+'  -  '+load(t)+' '+L('ساعة في الأسبوع','h par semaine'),c,e=>[cname(e.c),sn(e.s),'ltr'])};
+const pC=id=>()=>page(L('جدول القسم: ','Classe : ')+'\u2066'+cname(id)+'\u2069',S.res.filter(x=>x.c===id).reduce((a,x)=>a+x.n,0)+' '+L('ساعة في الأسبوع','h par semaine'),S.res.filter(x=>x.c===id),e=>[sn(e.s),tn(S.tch[e.t])]);
+async function mk(ps,name){document.querySelectorAll('#main button').forEach(b=>b.disabled=true);try{await give(await pdf(ps),name);note=L('تم تجهيز الملف ','Fichier prêt : ')+name}catch(e){note=L('لم يحفظ الملف. أعد المحاولة.','Fichier non enregistré. Réessayez.')}render()}
+/* ---- evenements ---- */
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const D=b.dataset,T=i=>S.tch.find(t=>t.id==i);
+ if(D.adm)return act(D.adm,D.id);
+ if(D.go){step=+D.go;note='';if(!N.on)save();render();scrollTo(0,0);return}
+ if(D.n){const k=D.n.slice(2),d=+D.d;if(D.n[0]==='c'){S.cl[k]=Math.max(0,Math.min(20,(S.cl[k]||0)+d));prune()}else setN(k,Math.max(0,Math.min(60,nOf(k)+d)));touch();return render()}
+ if(D.a){const[i,j,c]=D.a.split('|'),it=T(i).it[j],me=it.c.includes(c);S.tch.forEach(t=>t.it.forEach(x=>{if(x.s===it.s)x.c=x.c.filter(y=>y!==c)}));if(!me)it.c.push(c);touch();return render()}
+ if(D.k){const[id,s]=D.k.split('|');setOdd(id,s,hc(id,s)===h(id.split('#')[0],s));prune();touch();return render()}
+ if(D.l){const t=T(D.l);lighten(t);after();touch();return render()}
+ if(D.x){const[i,j]=D.x.split('|');T(i).it.splice(j,1);touch();return render()}
+ if(D.o){const[i,d]=D.o.split('|'),o=T(i).off;o.includes(+d)?o.splice(o.indexOf(+d),1):o.push(+d);touch();return render()}
+ ({lang(){lang=lang==='ar'?'fr':'ar';note='';if(!N.on)save();else try{localStorage.setItem('edt_lang',lang)}catch(e){}render()},cutall(){odd().forEach(([s,cs])=>cs.forEach(c=>setOdd(c.id,s,true)));touch();render()},cutno(){S.cut={};touch();render()},auto(){auto();after();touch();render()},lall(){const a=S.tch.filter(t=>load(t)>edtCap(t));a.forEach(lighten);after();touch();render()},redo(){S.tch.forEach(t=>t.it.forEach(i=>i.c=[]));auto();after();touch();render()},clr(){S.tch.forEach(t=>t.it.forEach(i=>i.c=[]));touch();render()},gen(){gen()},imp2(){gen(S.res)},stop(){cancel=true},
+ async out(){if(busy)return;if(!N.scr&&!await flush()&&!N.q2){N.q2=1;N.err=L('لم يحفظ آخر تعديل. اضغط خروج مرة ثانية للمغادرة دون حفظ.','Dernière modification non enregistrée. Touchez encore Quitter pour sortir sans enregistrer.');sv();return}clearTimeout(N.timer);keep('');Object.assign(N,{code:'',id:'',admin:false,list:[],scr:'login',dirty:false,conf:false,err:'',msg:'',newc:'',q:'',q2:0});S=blank();render()},
+ async back(){if(busy)return;if(!await flush()&&!N.q2){N.q2=1;N.err=L('لم يحفظ آخر تعديل. اضغط مرة ثانية للمغادرة.','Non enregistré. Touchez encore pour quitter.');sv();return}clearTimeout(N.timer);N.dirty=false;N.conf=false;N.q2=0;N.err='';N.id='';N.scr='admin';act('liste')},
+ ref(){act('liste')},toreg(){N.scr='reg';N.msg='';render()},tolog(){N.scr='login';N.msg='';render()},okc(){const c=N.newc;N.newc='';login(c)},cmi(){N.err='';send(true).then(render)},
+ async cre(){try{const o=N.admin?await call('apiAdmin',N.code,'ouvrir',N.id):await call('apiOuvrir',N.code);if(o.erreur)throw 0;enter(o)}catch(e){N.err=ERR()}render()},
+ new(){ask=true;render()},no(){ask=false;render()},yes(){ask=false;S=blank();save();render()},imp(){$('file').click()},
+ async exp(){try{await give(new Blob([JSON.stringify({edt:1,S})],{type:'application/json'}),'emploi_du_temps.json');note=L('حفظت النسخة.','Copie enregistrée.')}catch(x){note=L('لم يحفظ الملف.','Fichier non enregistré.')}render()},
+ pdfT(){mk(S.tch.map((_,k)=>k).filter(k=>S.res.some(x=>x.t===k)).map(pT),'Emplois_enseignants.pdf')},pdfC(){mk(classes().map(c=>pC(c.id)),'Emplois_classes.pdf')},
+ pdf1(){view==='t'?mk([pT(+pick)],'Emploi_enseignant_'+(+pick+1)+'.pdf'):mk([pC(pick)],'Emploi_'+cname(pick)+'.pdf')}})[b.id]?.()});
+document.addEventListener('input',e=>{const i=e.target;if(i.id==='q'){N.q=i.value;$('rows').innerHTML=rows();return}if(i.id==='school'||i.id==='year'){S[i.id]=i.value;save()}if(i.dataset.name){S.tch.find(t=>t.id==i.dataset.name).name=i.value;save()}});
+document.addEventListener('change',e=>{const i=e.target,D=i.dataset;if(i.id==='insc')return act('inscription',i.checked);
+ if(i.id==='eps'){S.eps=i.checked;prune();touch();render()}else if(D.h){const[l,s]=D.h.split('|');(S.hours[l]=S.hours[l]||{})[s]=Math.max(0,Math.min(12,Math.round(+i.value)||0));S.oh=1;prune();touch();render()}
+ else if('r'in D){const t=S.tch.find(t=>t.id==D.r);note='';if(i.value){t.role=i.value;t.max=MAXDEF[i.value]}else{delete t.role;delete t.max}touch();render()}
+ else if(D.q){S.tch.find(t=>t.id==D.q).max=Math.max(0,Math.min(32,Math.round(+i.value)||0));note='';touch();render()}
+ else if(D.day){S.DH[D.day]=+i.value;S.oh=1;touch();render()}else if(D.s&&i.value){S.tch.find(t=>t.id==D.s).it.push({s:i.value,c:[]});touch();render()}
+ else if(i.id==='view'){view=i.value;pick='';render()}else if(i.id==='pick'){pick=i.value;render()}
+ else if(i.id==='file'&&i.files[0]){i.files[0].text().then(t=>{const o=JSON.parse(t);if(!o.edt||!valid(o.S))throw 0;S=o.S;chk();note=L('فتحت النسخة.','Copie ouverte.')}).catch(()=>note=L('هذا الملف غير صالح.','Fichier invalide.')).then(()=>{i.value='';save();render()})}});
+const int=(v,a,b)=>Number.isInteger(v)&&v>=a&&v<=b;
+function valid(s){return !!s&&s.v===1&&Number.isInteger(s.nid)&&s.cl&&typeof s.cl==='object'&&Object.entries(s.cl).every(([k,v])=>OFF[k]&&int(v,0,20))&&s.hours&&typeof s.hours==='object'&&Object.entries(s.hours).every(([k,o])=>OFF[k]&&o&&Object.entries(o).every(([a,v])=>SUB[a]&&int(v,0,12)))&&Array.isArray(s.tch)&&Array.isArray(s.DH)&&s.DH.length===6&&s.DH.every(x=>[0,2,4,6,8].includes(x))&&s.tch.every(t=>Number.isInteger(t.id)&&typeof t.name==='string'&&(t.role==null||ROLE[t.role]&&Number.isInteger(t.max))&&Array.isArray(t.off)&&t.off.every(x=>int(x,0,5))&&Array.isArray(t.it)&&t.it.length&&t.it.every(i=>SUB[i.s]&&Array.isArray(i.c)&&i.c.every(c=>/^\d[A-Z]+#\d+$/.test(c)&&OFF[c.split('#')[0]])))}
+function chk(){mig();if(S.cut&&(typeof S.cut!=='object'||Object.keys(S.cut).some(k=>!/^\d[A-Z]+#\d+\|[A-Z]+$/.test(k))))S.cut={};if(S.res)try{if(edtCheck(pb(),S.res).length||!S.res.every(x=>Number.isInteger(x.n)&&Number.isInteger(x.t)&&SUB[x.s]))S.res=null}catch(e){S.res=null}if(S.fail)S.fail=null}
+/* ---- installation sur le telephone ou l'ordinateur ---- */
+let ip=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ip=e;const b=$('inst');b.hidden=false;b.textContent=L('تثبيت التطبيق','Installer l’application')});
+addEventListener('appinstalled',()=>{ip=null;$('inst').hidden=true});
+document.addEventListener('click',async e=>{if(e.target.id!=='inst'||!ip)return;ip.prompt();await ip.userChoice;ip=null;$('inst').hidden=true});
+if(/iphone|ipad/i.test(navigator.userAgent)&&!navigator.standalone&&location.protocol==='https:'){const s=$('ios');s.hidden=false;s.textContent='iPhone : Safari ▸ Partager ▸ Sur l’écran d’accueil  —  آيفون: Safari ▸ مشاركة ▸ إضافة إلى الشاشة الرئيسية'}
+if('serviceWorker'in navigator&&location.protocol==='https:'&&!GS)navigator.serviceWorker.register('sw.js').catch(()=>{});
+function start(d){if(N.on){S=blank();let c='';try{c=localStorage.getItem('edt_code')||'';lang=localStorage.getItem('edt_lang')==='fr'?'fr':'ar'}catch(e){}console.log('Emplois du temps - version '+VERSION);return c?login(c):render()}
+ let o=d&&d.S?d:null;if(!o)try{o=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(o&&valid(o.S)){S=o.S;chk();lang=o.lang==='fr'?'fr':'ar';step=Math.min(4,Math.max(1,o.step|0))}else sample();render();console.log('Emplois du temps - version '+VERSION)}
+const H=window.claude?.hot;H?.snapshot?.(()=>({S,lang,step}));H?.ready?H.ready(start):start(H?.data);
+}
+</script></body></html>
