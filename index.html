@@ -4,7 +4,7 @@
 <title>bulletin07</title>
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0b4f8a"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="bulletin07">
 <style>
-/* ===== bulletin07 - accueil - version 1.4 ===== */
+/* ===== bulletin07 - accueil - version 1.5 ===== */
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0f1217);--ink:light-dark(#10131a,#eef1f6);--mut:light-dark(#545d6b,#a4aebd);--line:light-dark(#d3d9e2,#333b48);--soft:light-dark(#eef3f9,#1a202b);--blue:light-dark(#0b4f8a,#7db8ec)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Segoe UI",Tahoma,"Noto Sans Arabic",Arial,sans-serif;overflow-x:clip}
@@ -55,11 +55,11 @@ footer .ct{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:10p
 footer .wa{background:#25d366;color:#fff;font-weight:700}footer .ml{background:var(--soft);color:var(--blue);border:1px solid var(--line)}
 footer small{display:block;margin-top:8px}
 </style>
-<div id="cadre" hidden><iframe id="vue" title="bulletin07" allow="camera;clipboard-write"></iframe><button type="button" id="lienProf" hidden></button></div>
+<div id="cadre" hidden><iframe id="vue" title="bulletin07" allow="camera;clipboard-write"></iframe></div>
 <footer><div class="in"><div id="t-contact"></div><div class="ct" id="ct"></div><small id="t-copy"></small></div></footer>
 <script>
 {
-const VERSION='1.4';
+const VERSION='1.5';
 // A REMPLIR : adresse /exec de bulletin07, numero WhatsApp (chiffres avec 222), adresse e-mail
 const APP_URL='https://script.google.com/macros/s/AKfycbz_yfkuHb7cVYMfvVHS74ZTbOsXp-8COsnmuHwdvWPUnDPiCUWHFFevbtq0b0OjGwBq/exec';  // TEST : remplacer par le lien officiel apres l'examen
 const PHONE='22236655088';
@@ -89,7 +89,7 @@ const ok=/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(APP_URL
 function render(){const t=T[lang];document.documentElement.lang=lang;document.documentElement.dir=t.dir;$('lang').textContent=t.btn;
  $('t-desc').textContent=t.desc;$('lv').innerHTML=t.lv.map(x=>`<b>${x}</b>`).join('')+`<b class="soon">${t.soon}</b>`;
  $('enter').textContent=ok?(typeof ip!=='undefined'&&ip?t.enterNav:t.enter):t.nolink;$('enter').href=ok?APP_URL+(ecole?'?e='+ecole:''):'#';
- const nm=(lang==='fr'&&eNomFr)||eNom;$('ecoleTxt').innerHTML='';if(ecole){$('ecoleTxt').append(t.ecoleDe);const bb=document.createElement('b');bb.textContent=nm||ecole;if(nm)bb.className='nom';$('ecoleTxt').append(bb)}$('ecoleBox').hidden=!ecole&&!colle;$('ecoleForm').hidden=!!ecole||!colle;if(!ecole&&colle)$('ecoleTxt').textContent=t.ecoleQ;$('ecoleChg').hidden=true;$('ecoleOk').textContent=t.ecoleOk;$('ecoleChg').textContent=t.ecoleChg;$('lienProf').textContent=t.jaiLien;$('inst').textContent=t.inst;$('ios').textContent=t.ios;$('t-how').textContent=t.how;
+ const nm=(lang==='fr'&&eNomFr)||eNom;$('ecoleTxt').innerHTML='';if(ecole){$('ecoleTxt').append(t.ecoleDe);const bb=document.createElement('b');bb.textContent=nm||ecole;if(nm)bb.className='nom';$('ecoleTxt').append(bb)}$('ecoleBox').hidden=!ecole&&!colle;$('ecoleForm').hidden=!!ecole||!colle;if(!ecole&&colle)$('ecoleTxt').textContent=t.ecoleQ;$('ecoleChg').hidden=true;$('ecoleOk').textContent=t.ecoleOk;$('ecoleChg').textContent=t.ecoleChg;$('inst').textContent=t.inst;$('ios').textContent=t.ios;$('t-how').textContent=t.how;
  $('steps').innerHTML=t.steps.map((s,i)=>`<div><i>${i+1}</i><strong>${s[0]}</strong><p>${s[1]}</p></div>`).join('');
  $('t-note').innerHTML=t.note;$('t-contact').textContent=t.contact;$('t-copy').textContent=t.copy+VERSION;
  $('ct').innerHTML=(ph?`<a class="btn wa" href="https://wa.me/${ph}" target="_blank" rel="noopener">WhatsApp · <bdi dir="ltr">${ph.slice(-8).replace(/(\d\d)(?=\d)/g,'$1 ')}</bdi></a>`:'')+(ml?`<a class="btn ml" href="mailto:${ml}"><bdi dir="ltr">${ml}</bdi></a>`:'')}
@@ -106,13 +106,12 @@ $('inst').onclick=async()=>{if(!ip)return;ip.prompt();await ip.userChoice;ip=nul
 if(/iphone|ipad/i.test(navigator.userAgent)&&!navigator.standalone)$('ios').hidden=false;
 if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 const installee=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
-function ouvrir(){if(!ok)return false;const f=$('vue'),u=ecole?APP_URL+'?e='+ecole+'&app=1&l='+lang:APP_URL+'?app=1&l='+lang;$('lienProf').hidden=!!ecole;
+function ouvrir(){if(!ok)return false;const f=$('vue'),u=ecole?APP_URL+'?e='+ecole+'&app=1&l='+lang:APP_URL+'?app=1&l='+lang;
  if(f.dataset.u!==u){f.src=u;f.dataset.u=u}$('cadre').hidden=false;document.documentElement.classList.add('dedans');return true}
 // message de la page bulletin07 apres l'inscription : "ouvrir mon etablissement" dans l'application
 addEventListener('message',e=>{const d=e.data;if(!d||d.b07!=='ecole'||!idOk(String(d.id||'')))return;
  if(!/(^https:\/\/script\.google\.com$)|(\.googleusercontent\.com$)/.test(e.origin))return;
  ecole=d.id;eNom=String(d.nom||'').slice(0,80);eNomFr=String(d.nomFr||'').slice(0,80);garder();render();if(installee())ouvrir()});
-$('lienProf').onclick=()=>{$('cadre').hidden=true;document.documentElement.classList.remove('dedans');colle=true;render();$('ecoleIn').focus()};
 render();nomServeur();
 if(installee())ouvrir();
 console.log('bulletin07 accueil - version '+VERSION);
