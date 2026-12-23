@@ -4,7 +4,7 @@
 <title>bulletin07</title>
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0b4f8a"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="bulletin07">
 <style>
-/* ===== bulletin07 - accueil - version 1.2 ===== */
+/* ===== bulletin07 - accueil - version 1.4 ===== */
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0f1217);--ink:light-dark(#10131a,#eef1f6);--mut:light-dark(#545d6b,#a4aebd);--line:light-dark(#d3d9e2,#333b48);--soft:light-dark(#eef3f9,#1a202b);--blue:light-dark(#0b4f8a,#7db8ec)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Segoe UI",Tahoma,"Noto Sans Arabic",Arial,sans-serif;overflow-x:clip}
@@ -24,12 +24,12 @@ button,a.btn{font:inherit;min-height:48px;border-radius:12px;padding:10px 18px;c
 .go .main{background:#ffc107;color:#10131a;border:0;font-weight:800;font-size:19px;width:min(100%,360px)}
 .go #inst{background:transparent;color:#fff;border:1px solid #ffffffaa;width:min(100%,360px)}.go #inst.main{background:#ffc107;color:#10131a;border:0;font-weight:800;font-size:19px;order:-1}.go .sec{background:transparent;color:#fff;border:1px solid #ffffffaa;width:min(100%,360px)}
 .go small{opacity:.9;text-align:center}
-#cadre{position:fixed;inset:0;background:#f6efe2;z-index:50}#cadre iframe{border:0;width:100%;height:100%;display:block}
+#cadre{position:fixed;inset:0;background:#f6efe2;z-index:50}#cadre iframe{border:0;width:100%;height:100%;display:block}#lienProf{position:fixed;bottom:10px;left:50%;transform:translateX(-50%);min-height:38px;padding:6px 16px;font-size:14px;background:#0b4f8a;color:#fff;border:0;border-radius:999px;box-shadow:0 2px 8px #0004;z-index:51}
 html.dedans body{overflow:hidden}
 .go .ok{background:#e6f7ec;color:#14532d;border-radius:12px;padding:10px 14px;text-align:center;width:min(100%,360px)}
-.ecole{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin:0 auto 18px;max-width:360px;text-align:center}
+.ecole[hidden]{display:none}.ecole{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin:0 auto 18px;max-width:360px;text-align:center}
 .ecole span{width:100%}.ecole b{color:#ffc107;letter-spacing:2px;direction:ltr;unicode-bidi:isolate}.ecole b.nom{letter-spacing:0;direction:auto;font-size:19px}
-.ecole form{display:flex;gap:8px;width:100%}.ecole input{flex:1;min-height:48px;border-radius:12px;border:0;padding:8px 12px;font:inherit;font-size:20px;letter-spacing:3px;text-align:center;text-transform:uppercase}
+.ecole form{display:flex;gap:8px;width:100%}.ecole input{flex:1;min-width:0;min-height:48px;border-radius:12px;border:0;padding:8px 12px;font:inherit;font-size:15px;text-align:left}
 .ecole button{background:#fff;color:#0b4f8a;border:0;font-weight:700}#ecoleChg{background:transparent;color:#fff;border:1px solid #ffffff88;min-height:38px;padding:4px 14px;font-size:14px}
 </style>
 <header class="top"><div class="in"><b>bulletin<span>07</span></b><button id="lang">Français</button></div></header>
@@ -37,7 +37,7 @@ html.dedans body{overflow:hidden}
   <h1>bulletin<span>07</span></h1>
   <p id="t-desc"></p>
   <div class="lv" id="lv"></div>
-  <div class="ecole" id="ecoleBox"><span id="ecoleTxt"></span><form id="ecoleForm" hidden><input id="ecoleIn" maxlength="6" autocomplete="off" autocapitalize="characters" dir="ltr"><button type="submit" id="ecoleOk"></button></form><button type="button" id="ecoleChg" hidden></button></div>
+  <div class="ecole" id="ecoleBox"><span id="ecoleTxt"></span><form id="ecoleForm" hidden><input id="ecoleIn" autocomplete="off" dir="ltr" inputmode="url"><button type="submit" id="ecoleOk"></button></form><button type="button" id="ecoleChg" hidden></button></div>
   <div class="go"><a class="btn main" id="enter" href="#"></a><button id="inst" hidden></button><small id="ios" hidden></small></div>
 </div></section>
 <style>
@@ -55,27 +55,27 @@ footer .ct{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:10p
 footer .wa{background:#25d366;color:#fff;font-weight:700}footer .ml{background:var(--soft);color:var(--blue);border:1px solid var(--line)}
 footer small{display:block;margin-top:8px}
 </style>
-<div id="cadre" hidden><iframe id="vue" title="bulletin07" allow="camera;clipboard-write"></iframe></div>
+<div id="cadre" hidden><iframe id="vue" title="bulletin07" allow="camera;clipboard-write"></iframe><button type="button" id="lienProf" hidden></button></div>
 <footer><div class="in"><div id="t-contact"></div><div class="ct" id="ct"></div><small id="t-copy"></small></div></footer>
 <script>
 {
-const VERSION='1.2';
+const VERSION='1.4';
 // A REMPLIR : adresse /exec de bulletin07, numero WhatsApp (chiffres avec 222), adresse e-mail
-const APP_URL='https://script.google.com/macros/s/AKfycbz_yfkuHb7cVYMfvVHS74ZTbOsXp-8COsnmuHwdvWPUnDPiCUWHFFevbtq0b0OjGwBq/exec';
+const APP_URL='https://script.google.com/macros/s/AKfycbz_yfkuHb7cVYMfvVHS74ZTbOsXp-8COsnmuHwdvWPUnDPiCUWHFFevbtq0b0OjGwBq/exec';  // TEST : remplacer par le lien officiel apres l'examen
 const PHONE='22236655088';
 const MAIL='COLLER_ICI_EMAIL';
 const T={
  ar:{dir:'rtl',btn:'Français',desc:'تطبيق ذكي لحساب معدلات امتحانات جميع الفصول لمؤسسات التعليم، مع مراعاة ضوارب جميع المواد المعتمدة لدى وزارة التربية وإصلاح النظام التعليمي للسنة الدراسية 2026-2027.',
-  lv:['الإعدادي','الثانوي'],soon:'الابتدائي: قريبا',enter:'الدخول إلى التطبيق',enterNav:'المتابعة في المتصفح',installe:'تم تثبيت التطبيق. افتحه من شاشة هاتفك: ستجد اسم مؤسستك وخانة رمز الأستاذ.',ecoleQ:'أدخل رمز مؤسستك (6 أحرف، تجده عند المدير):',ecoleOk:'حفظ',ecoleDe:'مؤسستك: ',ecoleChg:'تغيير المؤسسة',nolink:'الرابط غير مضبوط بعد',inst:'تثبيت التطبيق على هذا الجهاز',ios:'على آيفون: Safari ثم «مشاركة» ثم «إضافة إلى الشاشة الرئيسية»',
+  lv:['الإعدادي','الثانوي'],soon:'الابتدائي: قريبا',enter:'الدخول إلى التطبيق',enterNav:'المتابعة في المتصفح',installe:'تم تثبيت التطبيق. افتحه من شاشة هاتفك: ستجد اسم مؤسستك وخانة رمز الأستاذ.',installeDir:'تم تثبيت التطبيق. افتحه من شاشة هاتفك لتسجيل مؤسستك.',jaiLien:'أنا أستاذ ولدي رابط من المدير',ecoleQ:'افتح رابط مؤسستك الذي أرسله لك المدير، أو الصقه هنا:',ecoleOk:'حفظ',ecoleDe:'مؤسستك: ',ecoleChg:'تغيير المؤسسة',nolink:'الرابط غير مضبوط بعد',inst:'تثبيت التطبيق على هذا الجهاز',ios:'على آيفون: Safari ثم «مشاركة» ثم «إضافة إلى الشاشة الرئيسية»',
   how:'كيف يعمل؟',steps:[['المدير','يسجل مؤسسته وأقسامها وأساتذتها، ويعطي كل أستاذ رمزه الخاص.'],['الأستاذ','يدخل برمزه، فيرى أقسامه فقط، ويدخل النقاط يدويا أو بصورة كشف النقاط.'],['النتائج','يحسب التطبيق المعدلات والتقديرات حسب الضوارب الرسمية، ويجهز الكشوف.']],
   note:'<b>ملاحظة:</b> لا يتحمل تطبيق bulletin07 أي أخطاء فردية يقوم بها الأستاذ عند إدخال نتائجه.',contact:'للتواصل المباشر',copy:'صمم التطبيق الأستاذ القاسم ولد السني — جميع الحقوق محفوظة © 2026-2027 · النسخة '},
  fr:{dir:'ltr',btn:'العربية',desc:'Application intelligente de calcul des moyennes des examens de tous les trimestres pour les établissements d’enseignement, selon les coefficients officiels de toutes les matières, année scolaire 2026-2027.',
-  lv:['Collège','Lycée'],soon:'Primaire : bientôt',enter:'Entrer dans l’application',enterNav:'Continuer dans le navigateur',installe:'Application installée. Ouvrez-la depuis l’écran de votre téléphone : vous y trouverez votre établissement et la case du code enseignant.',ecoleQ:'Code de votre établissement (6 caractères, demandez-le au directeur) :',ecoleOk:'Enregistrer',ecoleDe:'Votre établissement : ',ecoleChg:'Changer d’établissement',nolink:'Lien non configuré',inst:'Installer l’application sur cet appareil',ios:'Sur iPhone : Safari, « Partager », puis « Sur l’écran d’accueil »',
+  lv:['Collège','Lycée'],soon:'Primaire : bientôt',enter:'Entrer dans l’application',enterNav:'Continuer dans le navigateur',installe:'Application installée. Ouvrez-la depuis l’écran de votre téléphone : vous y trouverez votre établissement et la case du code enseignant.',installeDir:'Application installée. Ouvrez-la depuis l’écran de votre téléphone pour inscrire votre établissement.',jaiLien:'Je suis enseignant et j’ai un lien du directeur',ecoleQ:'Ouvrez le lien de votre établissement envoyé par le directeur, ou collez-le ici :',ecoleOk:'Enregistrer',ecoleDe:'Votre établissement : ',ecoleChg:'Changer d’établissement',nolink:'Lien non configuré',inst:'Installer l’application sur cet appareil',ios:'Sur iPhone : Safari, « Partager », puis « Sur l’écran d’accueil »',
   how:'Comment ça marche ?',steps:[['Le directeur','inscrit son établissement, ses classes et ses enseignants, et donne à chacun son code.'],['L’enseignant','entre avec son code, voit seulement ses classes et saisit les notes à la main ou par photo de la feuille.'],['Les résultats','l’application calcule moyennes et mentions selon les coefficients officiels et prépare les relevés.']],
   note:'<b>Remarque :</b> bulletin07 n’est pas responsable des erreurs de saisie commises par un enseignant.',contact:'Contact direct',copy:'Application conçue par El ghassem ould senny — Tous droits réservés © 2026-2027 · version '}};
 const $=i=>document.getElementById(i);let lang='ar';
 // code de l'etablissement : pris dans le lien (?e=XXXXXX) puis garde sur l'appareil
-const idOk=x=>/^[A-Z2-9]{6}$/.test(x);let ecole='';
+const idOk=x=>/^[A-Z2-9]{6}$/.test(x);let ecole='',colle=false;
 let eNom='',eNomFr='';
 try{ecole=localStorage.getItem('b07_ecole')||'';eNom=localStorage.getItem('b07_ecole_nom')||'';eNomFr=localStorage.getItem('b07_ecole_nomfr')||''}catch(e){}
 function garder(){try{localStorage.setItem('b07_ecole',ecole);localStorage.setItem('b07_ecole_nom',eNom);localStorage.setItem('b07_ecole_nomfr',eNomFr)}catch(e){}}
@@ -89,23 +89,30 @@ const ok=/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(APP_URL
 function render(){const t=T[lang];document.documentElement.lang=lang;document.documentElement.dir=t.dir;$('lang').textContent=t.btn;
  $('t-desc').textContent=t.desc;$('lv').innerHTML=t.lv.map(x=>`<b>${x}</b>`).join('')+`<b class="soon">${t.soon}</b>`;
  $('enter').textContent=ok?(typeof ip!=='undefined'&&ip?t.enterNav:t.enter):t.nolink;$('enter').href=ok?APP_URL+(ecole?'?e='+ecole:''):'#';
- const nm=(lang==='fr'&&eNomFr)||eNom;$('ecoleTxt').innerHTML='';if(ecole){$('ecoleTxt').append(t.ecoleDe);const bb=document.createElement('b');bb.textContent=nm||ecole;if(nm)bb.className='nom';$('ecoleTxt').append(bb)}else $('ecoleTxt').textContent=t.ecoleQ;$('ecoleForm').hidden=!!ecole;$('ecoleChg').hidden=!ecole;$('ecoleOk').textContent=t.ecoleOk;$('ecoleChg').textContent=t.ecoleChg;$('inst').textContent=t.inst;$('ios').textContent=t.ios;$('t-how').textContent=t.how;
+ const nm=(lang==='fr'&&eNomFr)||eNom;$('ecoleTxt').innerHTML='';if(ecole){$('ecoleTxt').append(t.ecoleDe);const bb=document.createElement('b');bb.textContent=nm||ecole;if(nm)bb.className='nom';$('ecoleTxt').append(bb)}$('ecoleBox').hidden=!ecole&&!colle;$('ecoleForm').hidden=!!ecole||!colle;if(!ecole&&colle)$('ecoleTxt').textContent=t.ecoleQ;$('ecoleChg').hidden=true;$('ecoleOk').textContent=t.ecoleOk;$('ecoleChg').textContent=t.ecoleChg;$('lienProf').textContent=t.jaiLien;$('inst').textContent=t.inst;$('ios').textContent=t.ios;$('t-how').textContent=t.how;
  $('steps').innerHTML=t.steps.map((s,i)=>`<div><i>${i+1}</i><strong>${s[0]}</strong><p>${s[1]}</p></div>`).join('');
  $('t-note').innerHTML=t.note;$('t-contact').textContent=t.contact;$('t-copy').textContent=t.copy+VERSION;
  $('ct').innerHTML=(ph?`<a class="btn wa" href="https://wa.me/${ph}" target="_blank" rel="noopener">WhatsApp · <bdi dir="ltr">${ph.slice(-8).replace(/(\d\d)(?=\d)/g,'$1 ')}</bdi></a>`:'')+(ml?`<a class="btn ml" href="mailto:${ml}"><bdi dir="ltr">${ml}</bdi></a>`:'')}
 $('lang').onclick=()=>{lang=lang==='ar'?'fr':'ar';try{localStorage.setItem('b07_lang',lang)}catch(e){}render()};
 $('enter').onclick=e=>{if(!ok)e.preventDefault()};
-$('ecoleForm').onsubmit=e=>{e.preventDefault();const v=$('ecoleIn').value.trim().toUpperCase();if(!idOk(v)){$('ecoleIn').focus();$('ecoleIn').style.outline='3px solid #ff6b6b';return}
- ecole=v;eNom='';eNomFr='';garder();render();nomServeur();if(installee())ouvrir()};
+$('ecoleForm').onsubmit=e=>{e.preventDefault();const s=$('ecoleIn').value.trim();let v='',n='';
+ try{const u=new URL(s);v=(u.searchParams.get('e')||'').toUpperCase();n=(u.searchParams.get('n')||'').slice(0,80)}catch(x){v=s.toUpperCase()}
+ if(!idOk(v)){$('ecoleIn').focus();$('ecoleIn').style.outline='3px solid #ff6b6b';return}
+ ecole=v;eNom=n;eNomFr='';colle=false;garder();render();nomServeur();if(installee())ouvrir()};
 $('ecoleChg').onclick=()=>{ecole='';eNom='';eNomFr='';garder();$('ecoleIn').value='';render();$('ecoleIn').focus()};
 let ip=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ip=e;$('inst').hidden=false;$('inst').classList.add('main');$('enter').classList.remove('main');$('enter').classList.add('sec');render()});
-addEventListener('appinstalled',()=>{ip=null;$('inst').hidden=true;const m=document.createElement('div');m.className='ok';m.textContent=T[lang].installe;$('inst').after(m)});
+addEventListener('appinstalled',()=>{ip=null;$('inst').hidden=true;if(document.querySelector('.go .ok'))return;const m=document.createElement('div');m.className='ok';m.textContent=ecole?T[lang].installe:T[lang].installeDir;$('inst').after(m)});
 $('inst').onclick=async()=>{if(!ip)return;ip.prompt();await ip.userChoice;ip=null;$('inst').hidden=true};
 if(/iphone|ipad/i.test(navigator.userAgent)&&!navigator.standalone)$('ios').hidden=false;
 if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 const installee=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
-function ouvrir(){if(!ok||!ecole)return false;const f=$('vue'),u=APP_URL+'?e='+ecole+'&app=1&l='+lang;
+function ouvrir(){if(!ok)return false;const f=$('vue'),u=ecole?APP_URL+'?e='+ecole+'&app=1&l='+lang:APP_URL+'?app=1&l='+lang;$('lienProf').hidden=!!ecole;
  if(f.dataset.u!==u){f.src=u;f.dataset.u=u}$('cadre').hidden=false;document.documentElement.classList.add('dedans');return true}
+// message de la page bulletin07 apres l'inscription : "ouvrir mon etablissement" dans l'application
+addEventListener('message',e=>{const d=e.data;if(!d||d.b07!=='ecole'||!idOk(String(d.id||'')))return;
+ if(!/(^https:\/\/script\.google\.com$)|(\.googleusercontent\.com$)/.test(e.origin))return;
+ ecole=d.id;eNom=String(d.nom||'').slice(0,80);eNomFr=String(d.nomFr||'').slice(0,80);garder();render();if(installee())ouvrir()});
+$('lienProf').onclick=()=>{$('cadre').hidden=true;document.documentElement.classList.remove('dedans');colle=true;render();$('ecoleIn').focus()};
 render();nomServeur();
 if(installee())ouvrir();
 console.log('bulletin07 accueil - version '+VERSION);
