@@ -4,7 +4,7 @@
 <title>bulletin07</title>
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0b4f8a"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="bulletin07">
 <style>
-/* ===== bulletin07 - accueil - version 1.6 ===== */
+/* ===== bulletin07 - accueil - version 1.8 ===== */
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0f1217);--ink:light-dark(#10131a,#eef1f6);--mut:light-dark(#545d6b,#a4aebd);--line:light-dark(#d3d9e2,#333b48);--soft:light-dark(#eef3f9,#1a202b);--blue:light-dark(#0b4f8a,#7db8ec)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Segoe UI",Tahoma,"Noto Sans Arabic",Arial,sans-serif;overflow-x:clip}
@@ -59,7 +59,7 @@ footer small{display:block;margin-top:8px}
 <footer><div class="in"><div id="t-contact"></div><div class="ct" id="ct"></div><small id="t-copy"></small></div></footer>
 <script>
 {
-const VERSION='1.6';
+const VERSION='1.8';
 // A REMPLIR : adresse /exec de bulletin07, numero WhatsApp (chiffres avec 222), adresse e-mail
 const APP_URL='https://script.google.com/macros/s/AKfycbz_yfkuHb7cVYMfvVHS74ZTbOsXp-8COsnmuHwdvWPUnDPiCUWHFFevbtq0b0OjGwBq/exec';  // TEST : remplacer par le lien officiel apres l'examen
 const PHONE='22236655088';
@@ -68,11 +68,11 @@ const T={
  ar:{dir:'rtl',btn:'Français',desc:'تطبيق ذكي لحساب معدلات امتحانات جميع الفصول لمؤسسات التعليم، مع مراعاة ضوارب جميع المواد المعتمدة لدى وزارة التربية وإصلاح النظام التعليمي للسنة الدراسية 2026-2027.',
   lv:['الإعدادي','الثانوي'],soon:'الابتدائي: قريبا',enter:'الدخول إلى التطبيق',enterNav:'المتابعة في المتصفح',installe:'تم تثبيت التطبيق. افتحه من شاشة هاتفك: ستجد اسم مؤسستك وخانة رمز الأستاذ.',installeDir:'تم تثبيت التطبيق. افتحه من شاشة هاتفك لتسجيل مؤسستك.',jaiLien:'أنا أستاذ ولدي رابط من المدير',ecoleQ:'افتح رابط مؤسستك الذي أرسله لك المدير، أو الصقه هنا:',ecoleOk:'حفظ',ecoleDe:'مؤسستك: ',ecoleChg:'تغيير المؤسسة',nolink:'الرابط غير مضبوط بعد',inst:'تثبيت التطبيق على هذا الجهاز',ios:'على آيفون: Safari ثم «مشاركة» ثم «إضافة إلى الشاشة الرئيسية»',
   how:'كيف يعمل؟',steps:[['المدير','يسجل مؤسسته وأقسامها وأساتذتها، ويعطي كل أستاذ رمزه الخاص.'],['الأستاذ','يدخل برمزه، فيرى أقسامه فقط، ويدخل النقاط يدويا أو بصورة كشف النقاط.'],['النتائج','يحسب التطبيق المعدلات والتقديرات حسب الضوارب الرسمية، ويجهز الكشوف.']],
-  note:'<b>ملاحظة:</b> لا يتحمل تطبيق bulletin07 أي أخطاء فردية يقوم بها الأستاذ عند إدخال نتائجه.',contact:'للتواصل المباشر',copy:'صمم التطبيق الأستاذ القاسم ولد السني — جميع الحقوق محفوظة © 2026-2027 · النسخة '},
+  note:'<b>ملاحظة:</b><br>• لا يتحمل تطبيق bulletin07 أي أخطاء فردية يقوم بها الأستاذ عند إدخال نتائجه.<br>• كشوف وملفات كل مؤسسة محفوظة وحدها، باسم المؤسسة، في Google Drive.<br><br><b>الاشتراك:</b> الفصل الأول مجاني، وبعده تعويض رمزي قدره 500 أوقية جديدة عن كل فصل، يدفع عبر بنكيلي أو مصرفي <bdi dir="ltr" style="white-space:nowrap">41 32 64 05</bdi>، أو السداد أو بيم بنك <bdi dir="ltr" style="white-space:nowrap">36 65 50 88</bdi>، ثم ترسل صورة الإيصال عبر واتساب إلى 36655088.',contact:'للتواصل المباشر',copy:'صمم التطبيق الأستاذ القاسم ولد السني — جميع الحقوق محفوظة © 2026-2027 · النسخة '},
  fr:{dir:'ltr',btn:'العربية',desc:'Application intelligente de calcul des moyennes des examens de tous les trimestres pour les établissements d’enseignement, selon les coefficients officiels de toutes les matières, année scolaire 2026-2027.',
   lv:['Collège','Lycée'],soon:'Primaire : bientôt',enter:'Entrer dans l’application',enterNav:'Continuer dans le navigateur',installe:'Application installée. Ouvrez-la depuis l’écran de votre téléphone : vous y trouverez votre établissement et la case du code enseignant.',installeDir:'Application installée. Ouvrez-la depuis l’écran de votre téléphone pour inscrire votre établissement.',jaiLien:'Je suis enseignant et j’ai un lien du directeur',ecoleQ:'Ouvrez le lien de votre établissement envoyé par le directeur, ou collez-le ici :',ecoleOk:'Enregistrer',ecoleDe:'Votre établissement : ',ecoleChg:'Changer d’établissement',nolink:'Lien non configuré',inst:'Installer l’application sur cet appareil',ios:'Sur iPhone : Safari, « Partager », puis « Sur l’écran d’accueil »',
   how:'Comment ça marche ?',steps:[['Le directeur','inscrit son établissement, ses classes et ses enseignants, et donne à chacun son code.'],['L’enseignant','entre avec son code, voit seulement ses classes et saisit les notes à la main ou par photo de la feuille.'],['Les résultats','l’application calcule moyennes et mentions selon les coefficients officiels et prépare les relevés.']],
-  note:'<b>Remarque :</b> bulletin07 n’est pas responsable des erreurs de saisie commises par un enseignant.',contact:'Contact direct',copy:'Application conçue par El ghassem ould senny — Tous droits réservés © 2026-2027 · version '}};
+  note:'<b>Remarque :</b><br>• bulletin07 n’est pas responsable des erreurs de saisie commises par un enseignant.<br>• Les bulletins et fichiers de chaque établissement sont conservés séparément, au nom de l’établissement, dans Google Drive.<br><br><b>Abonnement :</b> le 1er trimestre est gratuit, puis une participation symbolique de 500 MRU par trimestre, à payer par Bankily ou Masrvi <bdi dir="ltr" style="white-space:nowrap">41 32 64 05</bdi>, ou Sedad ou BimBank <bdi dir="ltr" style="white-space:nowrap">36 65 50 88</bdi>, puis envoyez la photo du reçu par WhatsApp au 36655088.',contact:'Contact direct',copy:'Application conçue par El ghassem ould senny — Tous droits réservés © 2026-2027 · version '}};
 const $=i=>document.getElementById(i);let lang='ar';
 // code de l'etablissement : pris dans le lien (?e=XXXXXX) puis garde sur l'appareil
 const idOk=x=>/^[A-Z2-9]{6}$/.test(x);let ecole='',colle=false;
