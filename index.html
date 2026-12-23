@@ -4,7 +4,7 @@
 <title>bulletin07</title>
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0b4f8a"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="bulletin07">
 <style>
-/* ===== bulletin07 - accueil - version 1.5 ===== */
+/* ===== bulletin07 - accueil - version 1.6 ===== */
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0f1217);--ink:light-dark(#10131a,#eef1f6);--mut:light-dark(#545d6b,#a4aebd);--line:light-dark(#d3d9e2,#333b48);--soft:light-dark(#eef3f9,#1a202b);--blue:light-dark(#0b4f8a,#7db8ec)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Segoe UI",Tahoma,"Noto Sans Arabic",Arial,sans-serif;overflow-x:clip}
@@ -59,7 +59,7 @@ footer small{display:block;margin-top:8px}
 <footer><div class="in"><div id="t-contact"></div><div class="ct" id="ct"></div><small id="t-copy"></small></div></footer>
 <script>
 {
-const VERSION='1.5';
+const VERSION='1.6';
 // A REMPLIR : adresse /exec de bulletin07, numero WhatsApp (chiffres avec 222), adresse e-mail
 const APP_URL='https://script.google.com/macros/s/AKfycbz_yfkuHb7cVYMfvVHS74ZTbOsXp-8COsnmuHwdvWPUnDPiCUWHFFevbtq0b0OjGwBq/exec';  // TEST : remplacer par le lien officiel apres l'examen
 const PHONE='22236655088';
@@ -84,7 +84,10 @@ function garder(){try{localStorage.setItem('b07_ecole',ecole);localStorage.setIt
 // nom officiel demande au serveur (code tape a la main, ou nom en francais)
 async function nomServeur(){if(!ecole||!/^https:\/\/script\.google\.com\//.test(APP_URL))return;
  try{const r=await(await fetch(APP_URL+'?info='+ecole)).json();if(r&&r.ok){eNom=r.nom||eNom;eNomFr=r.nomFr||'';garder();render()}}catch(e){}}
-if(!idOk(ecole))ecole='';try{lang=localStorage.getItem('b07_lang')==='fr'?'fr':'ar'}catch(e){}
+if(!idOk(ecole))ecole='';
+// dans le navigateur, le lien general (sans ?e=) reste general : pas d'etablissement affiche
+{const enAppli=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+ if(!enAppli&&!new URLSearchParams(location.search).get('e')){ecole='';eNom='';eNomFr=''}}try{lang=localStorage.getItem('b07_lang')==='fr'?'fr':'ar'}catch(e){}
 const ok=/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(APP_URL),ph=/^\d{8,15}$/.test(PHONE)?PHONE:'',ml=/^[^\s@<>"]+@[^\s@<>"]+\.[a-z]{2,}$/i.test(MAIL)?MAIL:'';
 function render(){const t=T[lang];document.documentElement.lang=lang;document.documentElement.dir=t.dir;$('lang').textContent=t.btn;
  $('t-desc').textContent=t.desc;$('lv').innerHTML=t.lv.map(x=>`<b>${x}</b>`).join('')+`<b class="soon">${t.soon}</b>`;
