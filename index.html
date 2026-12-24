@@ -4,7 +4,7 @@
 <title>bulletin07</title>
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0b4f8a"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="bulletin07">
 <style>
-/* ===== bulletin07 - accueil - version 1.9 ===== */
+/* ===== bulletin07 - accueil - version 2.0 ===== */
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0f1217);--ink:light-dark(#10131a,#eef1f6);--mut:light-dark(#545d6b,#a4aebd);--line:light-dark(#d3d9e2,#333b48);--soft:light-dark(#eef3f9,#1a202b);--blue:light-dark(#0b4f8a,#7db8ec)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Segoe UI",Tahoma,"Noto Sans Arabic",Arial,sans-serif;overflow-x:clip}
@@ -59,7 +59,7 @@ footer small{display:block;margin-top:8px}
 <footer><div class="in"><div id="t-contact"></div><div class="ct" id="ct"></div><small id="t-copy"></small></div></footer>
 <script>
 {
-const VERSION='1.9';
+const VERSION='2.0';
 // A REMPLIR : adresse /exec de bulletin07, numero WhatsApp (chiffres avec 222), adresse e-mail
 const APP_URL='https://script.google.com/macros/s/AKfycbz_yfkuHb7cVYMfvVHS74ZTbOsXp-8COsnmuHwdvWPUnDPiCUWHFFevbtq0b0OjGwBq/exec';  // TEST : remplacer par le lien officiel apres l'examen
 const PHONE='22236655088';
@@ -74,20 +74,25 @@ const T={
   how:'Comment ça marche ?',steps:[['Le directeur','inscrit son établissement, ses classes et ses enseignants, et donne à chacun son code.'],['L’enseignant','entre avec son code, voit seulement ses classes et saisit les notes à la main ou par photo de la feuille.'],['Les résultats','l’application calcule moyennes et mentions selon les coefficients officiels et prépare les relevés.']],
   note:'<b>Remarque :</b><br>• bulletin07 n’est pas responsable des erreurs de saisie commises par un enseignant.<br>• Les bulletins et fichiers de chaque établissement sont conservés séparément, au nom de l’établissement, dans Google Drive.',contact:'Contact direct',copy:'Application conçue par El ghassem ould senny — Tous droits réservés © 2026-2027 · version '}};
 const $=i=>document.getElementById(i);let lang='ar';
-// code de l'etablissement : pris dans le lien (?e=XXXXXX) puis garde sur l'appareil
+// Etablissement (v2.0) :
+//  - lien avec ?e=XXXXXX (enseignant, ou application installee depuis ce lien) : cet etablissement ;
+//  - application installee depuis le lien general : seulement l'etablissement CHOISI DANS l'application
+//    (inscription du directeur puis "ouvrir mon etablissement"), garde sous b07_ecole_dir ;
+//  - navigateur, lien general : aucun etablissement.
+// Ouvrir le lien d'une ecole dans le navigateur ne change donc jamais l'application d'un autre utilisateur.
 const idOk=x=>/^[A-Z2-9]{6}$/.test(x);let ecole='',colle=false;
 let eNom='',eNomFr='';
-try{ecole=localStorage.getItem('b07_ecole')||'';eNom=localStorage.getItem('b07_ecole_nom')||'';eNomFr=localStorage.getItem('b07_ecole_nomfr')||''}catch(e){}
-function garder(){try{localStorage.setItem('b07_ecole',ecole);localStorage.setItem('b07_ecole_nom',eNom);localStorage.setItem('b07_ecole_nomfr',eNomFr)}catch(e){}}
+const enAppli0=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const lireNom=id=>{try{const o=JSON.parse(localStorage.getItem('b07_nom_'+id)||'{}');return[o.n||'',o.f||'']}catch(x){return['','']}};
+function garder(dir){try{if(ecole)localStorage.setItem('b07_nom_'+ecole,JSON.stringify({n:eNom,f:eNomFr}));
+ if(dir)localStorage.setItem('b07_ecole_dir',ecole)}catch(x){}}
 {const u=new URLSearchParams(location.search),q=(u.get('e')||'').trim().toUpperCase();
- if(idOk(q)){if(q!==ecole){eNom='';eNomFr=''}ecole=q;const n=(u.get('n')||'').trim().slice(0,80);if(n)eNom=n;garder()}}
+ if(idOk(q)){ecole=q;[eNom,eNomFr]=lireNom(q);const n=(u.get('n')||'').trim().slice(0,80);if(n)eNom=n;garder(false)}
+ else if(enAppli0){let d='';try{d=localStorage.getItem('b07_ecole_dir')||''}catch(x){}if(idOk(d)){ecole=d;[eNom,eNomFr]=lireNom(d)}}}
 // nom officiel demande au serveur (code tape a la main, ou nom en francais)
 async function nomServeur(){if(!ecole||!/^https:\/\/script\.google\.com\//.test(APP_URL))return;
- try{const r=await(await fetch(APP_URL+'?info='+ecole)).json();if(r&&r.ok){eNom=r.nom||eNom;eNomFr=r.nomFr||'';garder();render()}}catch(e){}}
-if(!idOk(ecole))ecole='';
-// dans le navigateur, le lien general (sans ?e=) reste general : pas d'etablissement affiche
-{const enAppli=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
- if(!enAppli&&!new URLSearchParams(location.search).get('e')){ecole='';eNom='';eNomFr=''}}try{lang=localStorage.getItem('b07_lang')==='fr'?'fr':'ar'}catch(e){}
+ try{const r=await(await fetch(APP_URL+'?info='+ecole)).json();if(r&&r.ok){eNom=r.nom||eNom;eNomFr=r.nomFr||'';garder(false);render()}}catch(e){}}
+try{lang=localStorage.getItem('b07_lang')==='fr'?'fr':'ar'}catch(e){}
 const ok=/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(APP_URL),ph=/^\d{8,15}$/.test(PHONE)?PHONE:'',ml=/^[^\s@<>"]+@[^\s@<>"]+\.[a-z]{2,}$/i.test(MAIL)?MAIL:'';
 function render(){const t=T[lang];document.documentElement.lang=lang;document.documentElement.dir=t.dir;$('lang').textContent=t.btn;
  $('t-desc').textContent=t.desc;$('lv').innerHTML=t.lv.map(x=>`<b>${x}</b>`).join('')+`<b class="soon">${t.soon}</b>`;
@@ -101,8 +106,8 @@ $('enter').onclick=e=>{if(!ok)e.preventDefault()};
 $('ecoleForm').onsubmit=e=>{e.preventDefault();const s=$('ecoleIn').value.trim();let v='',n='';
  try{const u=new URL(s);v=(u.searchParams.get('e')||'').toUpperCase();n=(u.searchParams.get('n')||'').slice(0,80)}catch(x){v=s.toUpperCase()}
  if(!idOk(v)){$('ecoleIn').focus();$('ecoleIn').style.outline='3px solid #ff6b6b';return}
- ecole=v;eNom=n;eNomFr='';colle=false;garder();render();nomServeur();if(installee())ouvrir()};
-$('ecoleChg').onclick=()=>{ecole='';eNom='';eNomFr='';garder();$('ecoleIn').value='';render();$('ecoleIn').focus()};
+ ecole=v;eNom=n;eNomFr='';colle=false;garder(true);render();nomServeur();if(installee())ouvrir()};
+$('ecoleChg').onclick=()=>{ecole='';eNom='';eNomFr='';try{localStorage.removeItem('b07_ecole_dir')}catch(x){}$('ecoleIn').value='';render();$('ecoleIn').focus()};
 let ip=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ip=e;$('inst').hidden=false;$('inst').classList.add('main');$('enter').classList.remove('main');$('enter').classList.add('sec');render()});
 addEventListener('appinstalled',()=>{ip=null;$('inst').hidden=true;if(document.querySelector('.go .ok'))return;const m=document.createElement('div');m.className='ok';m.textContent=ecole?T[lang].installe:T[lang].installeDir;$('inst').after(m)});
 $('inst').onclick=async()=>{if(!ip)return;ip.prompt();await ip.userChoice;ip=null;$('inst').hidden=true};
@@ -114,7 +119,7 @@ function ouvrir(){if(!ok)return false;const f=$('vue'),u=ecole?APP_URL+'?e='+eco
 // message de la page bulletin07 apres l'inscription : "ouvrir mon etablissement" dans l'application
 addEventListener('message',e=>{const d=e.data;if(!d||d.b07!=='ecole'||!idOk(String(d.id||'')))return;
  if(!/(^https:\/\/script\.google\.com$)|(\.googleusercontent\.com$)/.test(e.origin))return;
- ecole=d.id;eNom=String(d.nom||'').slice(0,80);eNomFr=String(d.nomFr||'').slice(0,80);garder();render();if(installee())ouvrir()});
+ ecole=d.id;eNom=String(d.nom||'').slice(0,80);eNomFr=String(d.nomFr||'').slice(0,80);garder(true);render();if(installee())ouvrir()});
 render();nomServeur();
 if(installee())ouvrir();
 console.log('bulletin07 accueil - version '+VERSION);
