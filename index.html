@@ -4,7 +4,7 @@
 <title>bulletin07</title>
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0b4f8a"><link rel="icon" href="icon-192.png"><script>/* iPhone : sans manifest, l'icone garde le lien de l'etablissement */if(/iphone|ipad/i.test(navigator.userAgent))document.querySelector('link[rel=manifest]').remove()</script><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="bulletin07">
 <style>
-/* ===== bulletin07 - accueil - version 2.7 ===== */
+/* ===== bulletin07 - accueil - version 2.8 ===== */
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0f1217);--ink:light-dark(#10131a,#eef1f6);--mut:light-dark(#545d6b,#a4aebd);--line:light-dark(#d3d9e2,#333b48);--soft:light-dark(#eef3f9,#1a202b);--blue:light-dark(#0b4f8a,#7db8ec)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Segoe UI",Tahoma,"Noto Sans Arabic",Arial,sans-serif;overflow-x:clip}
@@ -69,7 +69,7 @@ footer small{display:block;margin-top:8px}
 <footer><div class="in"><div id="t-contact"></div><div class="ct" id="ct"></div><small id="t-copy"></small></div></footer>
 <script>
 {
-const VERSION='2.7';
+const VERSION='2.8';
 // A REMPLIR : adresse /exec de bulletin07, numero WhatsApp (chiffres avec 222), adresse e-mail
 const APP_URL='https://script.google.com/macros/s/AKfycbz_yfkuHb7cVYMfvVHS74ZTbOsXp-8COsnmuHwdvWPUnDPiCUWHFFevbtq0b0OjGwBq/exec';  // TEST : remplacer par le lien officiel apres l'examen
 const PHONE='22236655088';
@@ -111,7 +111,7 @@ function garder(dir){try{if(ecole)localStorage.setItem('b07_nom_'+ecole,JSON.str
   // puis retire de l'adresse. v2.5 : il remplace toujours l'ancien code garde sur ce telephone (ex. celui du directeur).
   const h=/^#c=([A-Za-z0-9]{4,12})$/.exec(location.hash);
   if(h){codeLien=h[1].toUpperCase();try{const K='b07_ses_'+q,v=JSON.parse(localStorage.getItem(K)||'{}')||{};
-   const s=String(v.code||'').toUpperCase()===codeLien?v:{envoyes:v.envoyes||{}};s.neuf=codeLien;localStorage.setItem(K,JSON.stringify(s));localStorage.setItem('b07_ecole_dir',q)}catch(x){}ajouterEcole(q);
+   const s=String(v.code||'').toUpperCase()===codeLien?v:{envoyes:v.envoyes||{}};s.neuf=codeLien;localStorage.setItem(K,JSON.stringify(s));localStorage.setItem('b07_ecole_dir',q)}catch(x){}ajouterEcole(q);try{localStorage.setItem('b07_code_'+q,codeLien)}catch(x){}
    history.replaceState(null,'',location.pathname+location.search)}}
  else if(enAppli0){let d='';try{d=localStorage.getItem('b07_ecole_dir')||localStorage.getItem('b07_ecole_vue')||''}catch(x){}if(idOk(d)){ecole=d;[eNom,eNomFr]=lireNom(d)}}}
 // nom officiel demande au serveur (code tape a la main, ou nom en francais)
@@ -166,10 +166,10 @@ const deNotreCadre=w=>{const v=$('vue').contentWindow;try{for(let k=0;w&&k<6;k++
 addEventListener('message',e=>{const d=e.data;if(!d||!['pret','garde','oublie'].includes(d.b07)||!ecole||d.e!==ecole)return;
  if(!/^https:\/\/[\w.-]+\.googleusercontent\.com$/.test(e.origin)||!deNotreCadre(e.source))return;
  const K='b07_ses_'+ecole;let s={};try{s=JSON.parse(localStorage.getItem(K)||'{}')||{}}catch(x){}
- if(d.b07==='pret'){const frais=Date.now()-(s.t||0)<30*60*1000;
+ if(d.b07==='pret'){if(auto===ecole&&!s.code&&!s.neuf)s.neuf=codePerso(ecole);auto='';const frais=Date.now()-(s.t||0)<30*60*1000;
   e.source.postMessage({b07:'session',e:ecole,code:s.code||s.neuf||'',neuf:s.neuf||'',ecran:frais?s.ecran||'':'',envoyes:s.envoyes||{}},e.origin);return}
  if(d.b07==='garde')s={code:String(d.code||'').slice(0,20),ecran:d.ecran==='envoi'?'envoi':'',envoyes:d.envoyes||{},t:Date.now()};
- else s={envoyes:s.envoyes||{}};
+ else{s={envoyes:s.envoyes||{}};if(lireEcoles().length<2)try{localStorage.removeItem('b07_code_'+ecole)}catch(x){}}
  try{localStorage.setItem(K,JSON.stringify(s))}catch(x){}if(d.b07==='garde'&&s.code){ajouterEcole(ecole);barre()}});
 // v2.7 : choix de l'etablissement (seulement s'il y en a plusieurs sur ce telephone)
 function barre(){$('barre').hidden=lireEcoles().length<2||!ecole;$('barNom').textContent=(lang==='fr'&&eNomFr)||eNom||ecole;$('barChg').textContent=T[lang].ecoleChg}
@@ -180,11 +180,17 @@ function choisir(){const t=T[lang],l=lireEcoles();$('chT').textContent=t.chT;$('
   o.className='ot';o.textContent='✕';o.setAttribute('aria-label',t.ot+' '+nom);o.onclick=()=>{if(confirm(t.chOter+nom))oter(id)};d.append(a,o);$('chL').append(d);
   if(!n&&ok&&!nomsDemandes[id]){nomsDemandes[id]=1;fetch(APP_URL+'?info='+id).then(r=>r.json()).then(r=>{if(r&&r.ok&&r.nom){localStorage.setItem('b07_nom_'+id,JSON.stringify({n:r.nom,f:r.nomFr||''}));if(!$('choix').hidden)choisir()}}).catch(()=>{})}}
  $('choix').hidden=false;document.documentElement.classList.add('dedans')}
+// v2.8 : le code recu par le lien personnel d'un enseignant est garde a part (b07_code_ID). Apres « خروج », choisir
+// l'etablissement dans la liste reconnecte directement. Le code d'un directeur, lui, est tape : il n'est jamais garde apres « خروج ».
+let auto='';
+const codePerso=id=>{try{const v=localStorage.getItem('b07_code_'+id)||'';return/^[A-Z0-9]{4,12}$/.test(v)?v:''}catch(x){return''}};
+const sessionVide=id=>{try{const v=JSON.parse(localStorage.getItem('b07_ses_'+id)||'{}')||{};return!v.code&&!v.neuf}catch(x){return true}};
 function aller(id){const change=id!==ecole;
  if(change&&!$('cadre').hidden&&!confirm(T[lang].chPerdu))return;
  if(change){ecole=id;[eNom,eNomFr]=lireNom(id);codeLien='';history.replaceState(null,'',location.pathname)}
+ if(sessionVide(id)&&codePerso(id)){auto=id;delete $('vue').dataset.u}
  garder(true);render();nomServeur();ouvrir()}
-function oter(id){try{localStorage.setItem(K_E,JSON.stringify(lireEcoles().filter(x=>x!==id)));localStorage.removeItem('b07_ses_'+id);
+function oter(id){try{localStorage.setItem(K_E,JSON.stringify(lireEcoles().filter(x=>x!==id)));localStorage.removeItem('b07_ses_'+id);localStorage.removeItem('b07_code_'+id);
   for(const k of['b07_ecole_dir','b07_ecole_vue'])if(localStorage.getItem(k)===id)localStorage.removeItem(k)}catch(x){}
  const l=lireEcoles();if(id===ecole){ecole='';eNom=eNomFr='';$('cadre').hidden=true;$('vue').removeAttribute('src');delete $('vue').dataset.u}
  if(l.length>1)choisir();else if(l.length)aller(l[0]);else location.replace(location.pathname)}
