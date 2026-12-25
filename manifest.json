@@ -1,7 +1,9 @@
 {
+  "id": "/bulletin07/",
   "name": "bulletin07",
   "short_name": "bulletin07",
   "description": "Calcul des moyennes des examens - حساب معدلات الامتحانات",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#0b4f8a",

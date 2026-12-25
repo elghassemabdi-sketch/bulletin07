@@ -2,9 +2,9 @@
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>bulletin07</title>
-<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0b4f8a"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="bulletin07">
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0b4f8a"><link rel="icon" href="icon-192.png"><script>/* iPhone : sans manifest, l'icone garde le lien de l'etablissement */if(/iphone|ipad/i.test(navigator.userAgent))document.querySelector('link[rel=manifest]').remove()</script><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="bulletin07">
 <style>
-/* ===== bulletin07 - accueil - version 2.2 ===== */
+/* ===== bulletin07 - accueil - version 2.3 ===== */
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0f1217);--ink:light-dark(#10131a,#eef1f6);--mut:light-dark(#545d6b,#a4aebd);--line:light-dark(#d3d9e2,#333b48);--soft:light-dark(#eef3f9,#1a202b);--blue:light-dark(#0b4f8a,#7db8ec)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Segoe UI",Tahoma,"Noto Sans Arabic",Arial,sans-serif;overflow-x:clip}
@@ -59,18 +59,18 @@ footer small{display:block;margin-top:8px}
 <footer><div class="in"><div id="t-contact"></div><div class="ct" id="ct"></div><small id="t-copy"></small></div></footer>
 <script>
 {
-const VERSION='2.2';
+const VERSION='2.3';
 // A REMPLIR : adresse /exec de bulletin07, numero WhatsApp (chiffres avec 222), adresse e-mail
 const APP_URL='https://script.google.com/macros/s/AKfycbz_yfkuHb7cVYMfvVHS74ZTbOsXp-8COsnmuHwdvWPUnDPiCUWHFFevbtq0b0OjGwBq/exec';  // TEST : remplacer par le lien officiel apres l'examen
 const PHONE='22236655088';
 const MAIL='COLLER_ICI_EMAIL';
 const T={
  ar:{dir:'rtl',btn:'Français',desc:'تطبيق ذكي لحساب معدلات امتحانات جميع الفصول لمؤسسات التعليم، مع مراعاة ضوارب جميع المواد المعتمدة لدى وزارة التربية وإصلاح النظام التعليمي للسنة الدراسية 2026-2027.',
-  lv:['الإعدادي','الثانوي'],soon:'الابتدائي: قريبا',enter:'الدخول إلى التطبيق',enterNav:'المتابعة في المتصفح',installe:'تم تثبيت التطبيق. افتحه من شاشة هاتفك: ستجد اسم مؤسستك وخانة رمز الأستاذ.',installeDir:'تم تثبيت التطبيق. افتحه من شاشة هاتفك لتسجيل مؤسستك.',jaiLien:'أنا أستاذ ولدي رابط من المدير',ecoleQ:'افتح رابط مؤسستك الذي أرسله لك المدير، أو الصقه هنا:',ecoleOk:'حفظ',ecoleDe:'مؤسستك: ',codePret:'رمزك محفوظ: لن تحتاج إلى كتابته في التطبيق.',ecoleChg:'تغيير المؤسسة',nolink:'الرابط غير مضبوط بعد',inst:'تثبيت التطبيق على هذا الجهاز',ios:'على آيفون: Safari ثم «مشاركة» ثم «إضافة إلى الشاشة الرئيسية»',
+  lv:['الإعدادي','الثانوي'],soon:'الابتدائي: قريبا',enter:'الدخول إلى التطبيق',enterNav:'المتابعة في المتصفح',installe:'تم تثبيت التطبيق. افتحه من شاشة هاتفك: ستجد اسم مؤسستك. قد تتأخر الأيقونة دقيقة، فلا تثبته مرة ثانية. إن لم تجدها فاسحب الشاشة إلى الأعلى وابحث عن bulletin07.',installeDir:'تم تثبيت التطبيق. افتحه من شاشة هاتفك لتسجيل مؤسستك.',jaiLien:'أنا أستاذ ولدي رابط من المدير',ecoleQ:'افتح رابط مؤسستك الذي أرسله لك المدير، أو الصقه هنا:',ecoleOk:'حفظ',ecoleDe:'مؤسستك: ',codePret:'رمزك محفوظ: لن تحتاج إلى كتابته في التطبيق.',ecoleChg:'تغيير المؤسسة',nolink:'الرابط غير مضبوط بعد',inst:'تثبيت التطبيق على هذا الجهاز',ios:'على آيفون: Safari ثم «مشاركة» ثم «إضافة إلى الشاشة الرئيسية»',
   how:'كيف يعمل؟',steps:[['المدير','يسجل مؤسسته وأقسامها وأساتذتها، ويعطي كل أستاذ رمزه الخاص.'],['الأستاذ','يدخل برمزه، فيرى أقسامه فقط، ويدخل النقاط يدويا أو بصورة كشف النقاط.'],['النتائج','يحسب التطبيق المعدلات والتقديرات حسب الضوارب الرسمية، ويجهز الكشوف.']],
   note:'<b>ملاحظة:</b><br>• لا يتحمل تطبيق bulletin07 أي أخطاء فردية يقوم بها الأستاذ عند إدخال نتائجه.<br>• كشوف وملفات كل مؤسسة محفوظة وحدها، باسم المؤسسة، في Google Drive.',contact:'للتواصل المباشر',copy:'صمم التطبيق الأستاذ القاسم ولد السني — جميع الحقوق محفوظة © 2026-2027 · النسخة '},
  fr:{dir:'ltr',btn:'العربية',desc:'Application intelligente de calcul des moyennes des examens de tous les trimestres pour les établissements d’enseignement, selon les coefficients officiels de toutes les matières, année scolaire 2026-2027.',
-  lv:['Collège','Lycée'],soon:'Primaire : bientôt',enter:'Entrer dans l’application',enterNav:'Continuer dans le navigateur',installe:'Application installée. Ouvrez-la depuis l’écran de votre téléphone : vous y trouverez votre établissement et la case du code enseignant.',installeDir:'Application installée. Ouvrez-la depuis l’écran de votre téléphone pour inscrire votre établissement.',jaiLien:'Je suis enseignant et j’ai un lien du directeur',ecoleQ:'Ouvrez le lien de votre établissement envoyé par le directeur, ou collez-le ici :',ecoleOk:'Enregistrer',ecoleDe:'Votre établissement : ',codePret:'Votre code est enregistré : vous n’aurez pas à le taper dans l’application.',ecoleChg:'Changer d’établissement',nolink:'Lien non configuré',inst:'Installer l’application sur cet appareil',ios:'Sur iPhone : Safari, « Partager », puis « Sur l’écran d’accueil »',
+  lv:['Collège','Lycée'],soon:'Primaire : bientôt',enter:'Entrer dans l’application',enterNav:'Continuer dans le navigateur',installe:'Application installée. Ouvrez-la depuis l’écran de votre téléphone : vous y trouverez votre établissement. L’icône peut mettre une minute à apparaître : n’installez pas une deuxième fois. Sinon, balayez l’écran vers le haut et cherchez bulletin07.',installeDir:'Application installée. Ouvrez-la depuis l’écran de votre téléphone pour inscrire votre établissement.',jaiLien:'Je suis enseignant et j’ai un lien du directeur',ecoleQ:'Ouvrez le lien de votre établissement envoyé par le directeur, ou collez-le ici :',ecoleOk:'Enregistrer',ecoleDe:'Votre établissement : ',codePret:'Votre code est enregistré : vous n’aurez pas à le taper dans l’application.',ecoleChg:'Changer d’établissement',nolink:'Lien non configuré',inst:'Installer l’application sur cet appareil',ios:'Sur iPhone : Safari, « Partager », puis « Sur l’écran d’accueil »',
   how:'Comment ça marche ?',steps:[['Le directeur','inscrit son établissement, ses classes et ses enseignants, et donne à chacun son code.'],['L’enseignant','entre avec son code, voit seulement ses classes et saisit les notes à la main ou par photo de la feuille.'],['Les résultats','l’application calcule moyennes et mentions selon les coefficients officiels et prépare les relevés.']],
   note:'<b>Remarque :</b><br>• bulletin07 n’est pas responsable des erreurs de saisie commises par un enseignant.<br>• Les bulletins et fichiers de chaque établissement sont conservés séparément, au nom de l’établissement, dans Google Drive.',contact:'Contact direct',copy:'Application conçue par El ghassem ould senny — Tous droits réservés © 2026-2027 · version '}};
 const $=i=>document.getElementById(i);let lang='ar';
@@ -93,7 +93,7 @@ function garder(dir){try{if(ecole)localStorage.setItem('b07_nom_'+ecole,JSON.str
   // lien personnel d'un enseignant : ...?e=ID#c=CODE. Le code (jamais envoye a GitHub) est garde pour l'application,
   // puis retire de l'adresse. Il ne remplace pas un code deja utilise sur ce telephone (ex. le directeur).
   const h=/^#c=([A-Za-z0-9]{4,12})$/.exec(location.hash);
-  if(h){codeLien=h[1].toUpperCase();try{const K='b07_ses_'+q,s=JSON.parse(localStorage.getItem(K)||'{}')||{};s.neuf=codeLien;localStorage.setItem(K,JSON.stringify(s))}catch(x){}
+  if(h){codeLien=h[1].toUpperCase();try{const K='b07_ses_'+q,s=JSON.parse(localStorage.getItem(K)||'{}')||{};s.neuf=codeLien;localStorage.setItem(K,JSON.stringify(s));localStorage.setItem('b07_ecole_dir',q)}catch(x){}
    history.replaceState(null,'',location.pathname+location.search)}}
  else if(enAppli0){let d='';try{d=localStorage.getItem('b07_ecole_dir')||localStorage.getItem('b07_ecole_vue')||''}catch(x){}if(idOk(d)){ecole=d;[eNom,eNomFr]=lireNom(d)}}}
 // nom officiel demande au serveur (code tape a la main, ou nom en francais)
