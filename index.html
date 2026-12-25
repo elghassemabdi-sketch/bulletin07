@@ -4,7 +4,7 @@
 <title>bulletin07</title>
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0b4f8a"><link rel="icon" href="icon-192.png"><script>/* iPhone : sans manifest, l'icone garde le lien de l'etablissement */if(/iphone|ipad/i.test(navigator.userAgent))document.querySelector('link[rel=manifest]').remove()</script><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="bulletin07">
 <style>
-/* ===== bulletin07 - accueil - version 2.9 ===== */
+/* ===== bulletin07 - accueil - version 2.10 ===== */
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0f1217);--ink:light-dark(#10131a,#eef1f6);--mut:light-dark(#545d6b,#a4aebd);--line:light-dark(#d3d9e2,#333b48);--soft:light-dark(#eef3f9,#1a202b);--blue:light-dark(#0b4f8a,#7db8ec)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Segoe UI",Tahoma,"Noto Sans Arabic",Arial,sans-serif;overflow-x:clip}
@@ -69,11 +69,11 @@ footer small{display:block;margin-top:8px}
 <footer><div class="in"><div id="t-contact"></div><div class="ct" id="ct"></div><small id="t-copy"></small></div></footer>
 <script>
 {
-const VERSION='2.9';
+const VERSION='2.10';
 // A REMPLIR : adresse /exec de bulletin07, numero WhatsApp (chiffres avec 222), adresse e-mail
 const APP_URL='https://script.google.com/macros/s/AKfycbz_yfkuHb7cVYMfvVHS74ZTbOsXp-8COsnmuHwdvWPUnDPiCUWHFFevbtq0b0OjGwBq/exec';  // TEST : remplacer par le lien officiel apres l'examen
 const PHONE='22236655088';
-const MAIL='COLLER_ICI_EMAIL';
+const MAIL='elghassemabdi@gmail.com';
 const T={
  ar:{dir:'rtl',btn:'Français',desc:'تطبيق ذكي لحساب معدلات امتحانات جميع الفصول لمؤسسات التعليم، مع مراعاة ضوارب جميع المواد المعتمدة لدى وزارة التربية وإصلاح النظام التعليمي للسنة الدراسية 2026-2027.',
   lv:['الإعدادي','الثانوي'],soon:'الابتدائي: قريبا',enter:'الدخول إلى التطبيق',enterNav:'المتابعة في المتصفح',iCours:'جار تثبيت التطبيق... لم ينته بعد. ابق متصلا بالإنترنت ولا تضغط التثبيت مرة ثانية. ستتغير هذه الرسالة عندما يصبح التطبيق على هاتفك.',iOk:'✓ التطبيق موجود الآن على هاتفك. ستجد أيقونة bulletin07 في آخر صفحة من شاشة الهاتف.',iLong:'لم يكتمل التثبيت بعد. قد يكون الهاتف ينتظر شبكة أفضل أو شحن البطارية. افتح متجر Google Play وانظر هل توجد تنزيلات متوقفة. يمكنك الدخول الآن من زر المتصفح في الأعلى.',iInconnu:'بدأ تثبيت التطبيق، وقد يستغرق بضع دقائق. لا تثبته مرة ثانية. ستجد الأيقونة في آخر صفحة من شاشة الهاتف.',jaiLien:'أنا أستاذ ولدي رابط من المدير',ecoleQ:'افتح رابط مؤسستك الذي أرسله لك المدير، أو الصقه هنا:',ecoleOk:'حفظ',ecoleDe:'مؤسستك: ',codePret:'رمزك محفوظ: لن تحتاج إلى كتابته في التطبيق.',ecoleChg:'تغيير المؤسسة',chT1:'مؤسستك',chT:'اختر مؤسستك',chA:'أنت مسجل في أكثر من مؤسسة على هذا الهاتف.',chA1:'اضغط اسم مؤسستك للدخول مباشرة برمزك المحفوظ. إذا كان الهاتف مشتركا، فاضغط ✕ لمسح الرمز.',chN:'لإضافة مؤسسة أخرى، اضغط الرابط الذي أرسله لك مديرها.',chPerdu:'هل حفظت النقاط؟ عند فتح مؤسسة أخرى يضيع كل ما لم يُحفظ.',chOter:'إزالة هذه المؤسسة ومسح رمزك من الهاتف؟ لن تُحذف أي نقاط، وللرجوع إليها تحتاج إلى رابطها ورمزك: ',ot:'إزالة',nolink:'الرابط غير مضبوط بعد',inst:'تثبيت التطبيق على هذا الجهاز',ios:'على آيفون: Safari ثم «مشاركة» ثم «إضافة إلى الشاشة الرئيسية»',
