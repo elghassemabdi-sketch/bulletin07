@@ -29,5 +29,13 @@
       "type": "image/png",
       "purpose": "maskable"
     }
-  ]
+  ],
+  "related_applications": [
+    {
+      "platform": "webapp",
+      "url": "https://elghassemabdi-sketch.github.io/bulletin07/manifest.json",
+      "id": "https://elghassemabdi-sketch.github.io/bulletin07/"
+    }
+  ],
+  "prefer_related_applications": false
 }
