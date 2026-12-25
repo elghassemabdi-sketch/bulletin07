@@ -4,7 +4,7 @@
 <title>bulletin07</title>
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0b4f8a"><link rel="icon" href="icon-192.png"><script>/* iPhone : sans manifest, l'icone garde le lien de l'etablissement */if(/iphone|ipad/i.test(navigator.userAgent))document.querySelector('link[rel=manifest]').remove()</script><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="bulletin07">
 <style>
-/* ===== bulletin07 - accueil - version 2.8 ===== */
+/* ===== bulletin07 - accueil - version 2.9 ===== */
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0f1217);--ink:light-dark(#10131a,#eef1f6);--mut:light-dark(#545d6b,#a4aebd);--line:light-dark(#d3d9e2,#333b48);--soft:light-dark(#eef3f9,#1a202b);--blue:light-dark(#0b4f8a,#7db8ec)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Segoe UI",Tahoma,"Noto Sans Arabic",Arial,sans-serif;overflow-x:clip}
@@ -69,18 +69,18 @@ footer small{display:block;margin-top:8px}
 <footer><div class="in"><div id="t-contact"></div><div class="ct" id="ct"></div><small id="t-copy"></small></div></footer>
 <script>
 {
-const VERSION='2.8';
+const VERSION='2.9';
 // A REMPLIR : adresse /exec de bulletin07, numero WhatsApp (chiffres avec 222), adresse e-mail
 const APP_URL='https://script.google.com/macros/s/AKfycbz_yfkuHb7cVYMfvVHS74ZTbOsXp-8COsnmuHwdvWPUnDPiCUWHFFevbtq0b0OjGwBq/exec';  // TEST : remplacer par le lien officiel apres l'examen
 const PHONE='22236655088';
 const MAIL='COLLER_ICI_EMAIL';
 const T={
  ar:{dir:'rtl',btn:'Français',desc:'تطبيق ذكي لحساب معدلات امتحانات جميع الفصول لمؤسسات التعليم، مع مراعاة ضوارب جميع المواد المعتمدة لدى وزارة التربية وإصلاح النظام التعليمي للسنة الدراسية 2026-2027.',
-  lv:['الإعدادي','الثانوي'],soon:'الابتدائي: قريبا',enter:'الدخول إلى التطبيق',enterNav:'المتابعة في المتصفح',iCours:'جار تثبيت التطبيق... لم ينته بعد. ابق متصلا بالإنترنت ولا تضغط التثبيت مرة ثانية. ستتغير هذه الرسالة عندما يصبح التطبيق على هاتفك.',iOk:'✓ التطبيق موجود الآن على هاتفك. ستجد أيقونة bulletin07 في آخر صفحة من شاشة الهاتف.',iLong:'لم يكتمل التثبيت بعد. قد يكون الهاتف ينتظر شبكة أفضل أو شحن البطارية. افتح متجر Google Play وانظر هل توجد تنزيلات متوقفة. يمكنك الدخول الآن من زر المتصفح في الأعلى.',iInconnu:'بدأ تثبيت التطبيق، وقد يستغرق بضع دقائق. لا تثبته مرة ثانية. ستجد الأيقونة في آخر صفحة من شاشة الهاتف.',jaiLien:'أنا أستاذ ولدي رابط من المدير',ecoleQ:'افتح رابط مؤسستك الذي أرسله لك المدير، أو الصقه هنا:',ecoleOk:'حفظ',ecoleDe:'مؤسستك: ',codePret:'رمزك محفوظ: لن تحتاج إلى كتابته في التطبيق.',ecoleChg:'تغيير المؤسسة',chT:'اختر مؤسستك',chA:'أنت مسجل في أكثر من مؤسسة على هذا الهاتف.',chN:'لإضافة مؤسسة أخرى، اضغط الرابط الذي أرسله لك مديرها.',chPerdu:'هل حفظت النقاط؟ عند فتح مؤسسة أخرى يضيع كل ما لم يُحفظ.',chOter:'إزالة هذه المؤسسة من الهاتف؟ لن تُحذف أي نقاط، وللرجوع إليها اضغط رابطها من جديد: ',ot:'إزالة',nolink:'الرابط غير مضبوط بعد',inst:'تثبيت التطبيق على هذا الجهاز',ios:'على آيفون: Safari ثم «مشاركة» ثم «إضافة إلى الشاشة الرئيسية»',
+  lv:['الإعدادي','الثانوي'],soon:'الابتدائي: قريبا',enter:'الدخول إلى التطبيق',enterNav:'المتابعة في المتصفح',iCours:'جار تثبيت التطبيق... لم ينته بعد. ابق متصلا بالإنترنت ولا تضغط التثبيت مرة ثانية. ستتغير هذه الرسالة عندما يصبح التطبيق على هاتفك.',iOk:'✓ التطبيق موجود الآن على هاتفك. ستجد أيقونة bulletin07 في آخر صفحة من شاشة الهاتف.',iLong:'لم يكتمل التثبيت بعد. قد يكون الهاتف ينتظر شبكة أفضل أو شحن البطارية. افتح متجر Google Play وانظر هل توجد تنزيلات متوقفة. يمكنك الدخول الآن من زر المتصفح في الأعلى.',iInconnu:'بدأ تثبيت التطبيق، وقد يستغرق بضع دقائق. لا تثبته مرة ثانية. ستجد الأيقونة في آخر صفحة من شاشة الهاتف.',jaiLien:'أنا أستاذ ولدي رابط من المدير',ecoleQ:'افتح رابط مؤسستك الذي أرسله لك المدير، أو الصقه هنا:',ecoleOk:'حفظ',ecoleDe:'مؤسستك: ',codePret:'رمزك محفوظ: لن تحتاج إلى كتابته في التطبيق.',ecoleChg:'تغيير المؤسسة',chT1:'مؤسستك',chT:'اختر مؤسستك',chA:'أنت مسجل في أكثر من مؤسسة على هذا الهاتف.',chA1:'اضغط اسم مؤسستك للدخول مباشرة برمزك المحفوظ. إذا كان الهاتف مشتركا، فاضغط ✕ لمسح الرمز.',chN:'لإضافة مؤسسة أخرى، اضغط الرابط الذي أرسله لك مديرها.',chPerdu:'هل حفظت النقاط؟ عند فتح مؤسسة أخرى يضيع كل ما لم يُحفظ.',chOter:'إزالة هذه المؤسسة ومسح رمزك من الهاتف؟ لن تُحذف أي نقاط، وللرجوع إليها تحتاج إلى رابطها ورمزك: ',ot:'إزالة',nolink:'الرابط غير مضبوط بعد',inst:'تثبيت التطبيق على هذا الجهاز',ios:'على آيفون: Safari ثم «مشاركة» ثم «إضافة إلى الشاشة الرئيسية»',
   how:'كيف يعمل؟',steps:[['المدير','يسجل مؤسسته وأقسامها وأساتذتها، ويعطي كل أستاذ رمزه الخاص.'],['الأستاذ','يدخل برمزه، فيرى أقسامه فقط، ويدخل النقاط يدويا أو بصورة كشف النقاط.'],['النتائج','يحسب التطبيق المعدلات والتقديرات حسب الضوارب الرسمية، ويجهز الكشوف.']],
   note:'<b>ملاحظة:</b><br>• لا يتحمل تطبيق bulletin07 أي أخطاء فردية يقوم بها الأستاذ عند إدخال نتائجه.<br>• كشوف وملفات كل مؤسسة محفوظة وحدها، باسم المؤسسة، في Google Drive.',contact:'للتواصل المباشر',copy:'صمم التطبيق الأستاذ القاسم ولد السني — جميع الحقوق محفوظة © 2026-2027 · النسخة '},
  fr:{dir:'ltr',btn:'العربية',desc:'Application intelligente de calcul des moyennes des examens de tous les trimestres pour les établissements d’enseignement, selon les coefficients officiels de toutes les matières, année scolaire 2026-2027.',
-  lv:['Collège','Lycée'],soon:'Primaire : bientôt',enter:'Entrer dans l’application',enterNav:'Continuer dans le navigateur',iCours:'Installation en cours... Elle n’est pas terminée. Restez connecté et n’appuyez pas une deuxième fois sur Installer. Ce message changera quand l’application sera sur votre téléphone.',iOk:'✓ L’application est maintenant sur votre téléphone. L’icône bulletin07 se trouve sur la dernière page de l’écran d’accueil.',iLong:'L’installation n’est pas encore terminée. Le téléphone attend peut-être un meilleur réseau ou une batterie plus chargée. Ouvrez Google Play et vérifiez s’il y a des téléchargements en attente. Vous pouvez déjà entrer avec le bouton du navigateur ci-dessus.',iInconnu:'L’installation a commencé et peut prendre quelques minutes. N’installez pas une deuxième fois. L’icône apparaîtra sur la dernière page de l’écran d’accueil.',jaiLien:'Je suis enseignant et j’ai un lien du directeur',ecoleQ:'Ouvrez le lien de votre établissement envoyé par le directeur, ou collez-le ici :',ecoleOk:'Enregistrer',ecoleDe:'Votre établissement : ',codePret:'Votre code est enregistré : vous n’aurez pas à le taper dans l’application.',ecoleChg:'Changer d’établissement',chT:'Choisissez votre établissement',chA:'Vous êtes inscrit dans plusieurs établissements sur ce téléphone.',chN:'Pour ajouter un établissement, appuyez sur le lien envoyé par son directeur.',chPerdu:'Avez-vous enregistré les notes ? En ouvrant un autre établissement, tout ce qui n’est pas enregistré sera perdu.',chOter:'Retirer cet établissement du téléphone ? Aucune note n’est supprimée ; pour y revenir, appuyez de nouveau sur son lien : ',ot:'Retirer',nolink:'Lien non configuré',inst:'Installer l’application sur cet appareil',ios:'Sur iPhone : Safari, « Partager », puis « Sur l’écran d’accueil »',
+  lv:['Collège','Lycée'],soon:'Primaire : bientôt',enter:'Entrer dans l’application',enterNav:'Continuer dans le navigateur',iCours:'Installation en cours... Elle n’est pas terminée. Restez connecté et n’appuyez pas une deuxième fois sur Installer. Ce message changera quand l’application sera sur votre téléphone.',iOk:'✓ L’application est maintenant sur votre téléphone. L’icône bulletin07 se trouve sur la dernière page de l’écran d’accueil.',iLong:'L’installation n’est pas encore terminée. Le téléphone attend peut-être un meilleur réseau ou une batterie plus chargée. Ouvrez Google Play et vérifiez s’il y a des téléchargements en attente. Vous pouvez déjà entrer avec le bouton du navigateur ci-dessus.',iInconnu:'L’installation a commencé et peut prendre quelques minutes. N’installez pas une deuxième fois. L’icône apparaîtra sur la dernière page de l’écran d’accueil.',jaiLien:'Je suis enseignant et j’ai un lien du directeur',ecoleQ:'Ouvrez le lien de votre établissement envoyé par le directeur, ou collez-le ici :',ecoleOk:'Enregistrer',ecoleDe:'Votre établissement : ',codePret:'Votre code est enregistré : vous n’aurez pas à le taper dans l’application.',ecoleChg:'Changer d’établissement',chT1:'Votre établissement',chT:'Choisissez votre établissement',chA:'Vous êtes inscrit dans plusieurs établissements sur ce téléphone.',chA1:'Appuyez sur le nom de votre établissement pour entrer avec votre code enregistré. Si le téléphone est partagé, appuyez sur ✕ pour effacer le code.',chN:'Pour ajouter un établissement, appuyez sur le lien envoyé par son directeur.',chPerdu:'Avez-vous enregistré les notes ? En ouvrant un autre établissement, tout ce qui n’est pas enregistré sera perdu.',chOter:'Retirer cet établissement et effacer votre code du téléphone ? Aucune note n’est supprimée ; pour y revenir, il faudra son lien et votre code : ',ot:'Retirer',nolink:'Lien non configuré',inst:'Installer l’application sur cet appareil',ios:'Sur iPhone : Safari, « Partager », puis « Sur l’écran d’accueil »',
   how:'Comment ça marche ?',steps:[['Le directeur','inscrit son établissement, ses classes et ses enseignants, et donne à chacun son code.'],['L’enseignant','entre avec son code, voit seulement ses classes et saisit les notes à la main ou par photo de la feuille.'],['Les résultats','l’application calcule moyennes et mentions selon les coefficients officiels et prépare les relevés.']],
   note:'<b>Remarque :</b><br>• bulletin07 n’est pas responsable des erreurs de saisie commises par un enseignant.<br>• Les bulletins et fichiers de chaque établissement sont conservés séparément, au nom de l’établissement, dans Google Drive.',contact:'Contact direct',copy:'Application conçue par El ghassem ould senny — Tous droits réservés © 2026-2027 · version '}};
 const $=i=>document.getElementById(i);let lang='ar';
@@ -166,27 +166,30 @@ const deNotreCadre=w=>{const v=$('vue').contentWindow;try{for(let k=0;w&&k<6;k++
 addEventListener('message',e=>{const d=e.data;if(!d||!['pret','garde','oublie'].includes(d.b07)||!ecole||d.e!==ecole)return;
  if(!/^https:\/\/[\w.-]+\.googleusercontent\.com$/.test(e.origin)||!deNotreCadre(e.source))return;
  const K='b07_ses_'+ecole;let s={};try{s=JSON.parse(localStorage.getItem(K)||'{}')||{}}catch(x){}
- if(d.b07==='pret'){if(auto===ecole&&!s.code&&!s.neuf)s.neuf=codePerso(ecole);auto='';const frais=Date.now()-(s.t||0)<30*60*1000;
+ if(d.b07==='pret'){if(auto===ecole&&!s.code&&!s.neuf)s.neuf=codePerso(ecole);auto='';essai=!!(s.code||s.neuf);const frais=Date.now()-(s.t||0)<30*60*1000;
   e.source.postMessage({b07:'session',e:ecole,code:s.code||s.neuf||'',neuf:s.neuf||'',ecran:frais?s.ecran||'':'',envoyes:s.envoyes||{}},e.origin);return}
  if(d.b07==='garde')s={code:String(d.code||'').slice(0,20),ecran:d.ecran==='envoi'?'envoi':'',envoyes:d.envoyes||{},t:Date.now()};
- else{s={envoyes:s.envoyes||{}};if(lireEcoles().length<2)try{localStorage.removeItem('b07_code_'+ecole)}catch(x){}}
- try{localStorage.setItem(K,JSON.stringify(s))}catch(x){}if(d.b07==='garde'&&s.code){ajouterEcole(ecole);barre()}});
+ else s={envoyes:s.envoyes||{}};
+ try{localStorage.setItem(K,JSON.stringify(s))}catch(x){}
+ if(d.b07==='garde'&&s.code){essai=false;ajouterEcole(ecole);barre();try{localStorage.setItem('b07_code_'+ecole,s.code.toUpperCase())}catch(x){}}
+ // vraie sortie : proposer le retour en un geste. Code refuse (essai) : laisser la page demander le nouveau code.
+ if(d.b07==='oublie'){if(!essai&&codePerso(ecole)&&installee())choisir();essai=false}});
 // v2.7 : choix de l'etablissement (seulement s'il y en a plusieurs sur ce telephone)
 function barre(){$('barre').hidden=lireEcoles().length<2||!ecole;$('barNom').textContent=(lang==='fr'&&eNomFr)||eNom||ecole;$('barChg').textContent=T[lang].ecoleChg}
 const nomsDemandes={};
-function choisir(){const t=T[lang],l=lireEcoles();$('chT').textContent=t.chT;$('chA').textContent=t.chA;$('chN').textContent=t.chN;$('chL').innerHTML='';
+function choisir(){const t=T[lang],l=lireEcoles();$('chT').textContent=l.length>1?t.chT:t.chT1;$('chA').textContent=l.length>1?t.chA:t.chA1;$('chN').textContent=t.chN;$('chL').innerHTML='';
  for(const id of l){const[n,f]=lireNom(id),nom=(lang==='fr'&&f)||n||id,d=document.createElement('div'),a=document.createElement('button'),o=document.createElement('button');
   d.className='lg';a.type=o.type='button';a.className='va'+(id===ecole?' der':'');a.textContent=nom;a.onclick=()=>aller(id);
   o.className='ot';o.textContent='✕';o.setAttribute('aria-label',t.ot+' '+nom);o.onclick=()=>{if(confirm(t.chOter+nom))oter(id)};d.append(a,o);$('chL').append(d);
   if(!n&&ok&&!nomsDemandes[id]){nomsDemandes[id]=1;fetch(APP_URL+'?info='+id).then(r=>r.json()).then(r=>{if(r&&r.ok&&r.nom){localStorage.setItem('b07_nom_'+id,JSON.stringify({n:r.nom,f:r.nomFr||''}));if(!$('choix').hidden)choisir()}}).catch(()=>{})}}
  $('choix').hidden=false;document.documentElement.classList.add('dedans')}
-// v2.8 : le code recu par le lien personnel d'un enseignant est garde a part (b07_code_ID). Apres « خروج », choisir
-// l'etablissement dans la liste reconnecte directement. Le code d'un directeur, lui, est tape : il n'est jamais garde apres « خروج ».
-let auto='';
+// v2.9 : le dernier code accepte (enseignant OU directeur) est garde a part (b07_code_ID). Apres « خروج », toucher le nom
+// de l'etablissement reconnecte sans retaper le code. Le bouton X efface le code du telephone.
+let auto='',essai=false; // essai : code envoye a la page, pas encore accepte
 const codePerso=id=>{try{const v=localStorage.getItem('b07_code_'+id)||'';return/^[A-Z0-9]{4,12}$/.test(v)?v:''}catch(x){return''}};
 const sessionVide=id=>{try{const v=JSON.parse(localStorage.getItem('b07_ses_'+id)||'{}')||{};return!v.code&&!v.neuf}catch(x){return true}};
 function aller(id){const change=id!==ecole;
- if(change&&!$('cadre').hidden&&!confirm(T[lang].chPerdu))return;
+ if(change&&!$('cadre').hidden&&!sessionVide(ecole)&&!confirm(T[lang].chPerdu))return;
  if(change){ecole=id;[eNom,eNomFr]=lireNom(id);codeLien='';history.replaceState(null,'',location.pathname)}
  if(sessionVide(id)&&codePerso(id)){auto=id;delete $('vue').dataset.u}
  garder(true);render();nomServeur();ouvrir()}
@@ -199,7 +202,8 @@ $('barChg').onclick=()=>choisir();
 const envoiEnCours=()=>{try{const v=JSON.parse(localStorage.getItem('b07_ses_'+ecole)||'{}')||{};return v.ecran==='envoi'&&Date.now()-(v.t||0)<30*60*1000}catch(x){return false}};
 const viaLien=idOk((new URLSearchParams(location.search).get('e')||'').trim().toUpperCase());
 render();nomServeur();
-if(installee()){if(!viaLien&&lireEcoles().length>1&&!envoiEnCours())choisir();else ouvrir()}
+if(installee()){const retour=!!ecole&&sessionVide(ecole)&&!!codePerso(ecole);
+ if(!viaLien&&(lireEcoles().length>1||retour)&&!envoiEnCours())choisir();else{if(retour)auto=ecole;ouvrir()}}
 console.log('bulletin07 accueil - version '+VERSION);
 }
 </script></body></html>
