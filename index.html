@@ -4,7 +4,7 @@
 <title>bulletin07</title>
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0b4f8a"><link rel="icon" href="icon-192.png"><script>/* iPhone : sans manifest, l'icone garde le lien de l'etablissement */if(/iphone|ipad/i.test(navigator.userAgent))document.querySelector('link[rel=manifest]').remove()</script><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="bulletin07">
 <style>
-/* ===== bulletin07 - accueil - version 2.10 ===== */
+/* ===== bulletin07 - accueil - version 2.11 ===== */
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0f1217);--ink:light-dark(#10131a,#eef1f6);--mut:light-dark(#545d6b,#a4aebd);--line:light-dark(#d3d9e2,#333b48);--soft:light-dark(#eef3f9,#1a202b);--blue:light-dark(#0b4f8a,#7db8ec)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Segoe UI",Tahoma,"Noto Sans Arabic",Arial,sans-serif;overflow-x:clip}
@@ -69,7 +69,7 @@ footer small{display:block;margin-top:8px}
 <footer><div class="in"><div id="t-contact"></div><div class="ct" id="ct"></div><small id="t-copy"></small></div></footer>
 <script>
 {
-const VERSION='2.10';
+const VERSION='2.11';
 // A REMPLIR : adresse /exec de bulletin07, numero WhatsApp (chiffres avec 222), adresse e-mail
 const APP_URL='https://script.google.com/macros/s/AKfycbz_yfkuHb7cVYMfvVHS74ZTbOsXp-8COsnmuHwdvWPUnDPiCUWHFFevbtq0b0OjGwBq/exec';  // TEST : remplacer par le lien officiel apres l'examen
 const PHONE='22236655088';
@@ -163,11 +163,15 @@ addEventListener('message',e=>{const d=e.data;if(!d||d.b07!=='ecole'||!idOk(Stri
 // Session de l'application (v2.1) : le code et l'ecran d'envoi survivent a l'ouverture de WhatsApp.
 // On ne repond qu'a la page affichee dans NOTRE cadre, jamais a une autre page.
 const deNotreCadre=w=>{const v=$('vue').contentWindow;try{for(let k=0;w&&k<6;k++){if(w===v)return true;if(w===w.parent)return false;w=w.parent}}catch(x){}return false};
-addEventListener('message',e=>{const d=e.data;if(!d||!['pret','garde','oublie'].includes(d.b07)||!ecole||d.e!==ecole)return;
+addEventListener('message',e=>{const d=e.data;if(!d||!['pret','garde','oublie','brouillon'].includes(d.b07)||!ecole||d.e!==ecole)return;
  if(!/^https:\/\/[\w.-]+\.googleusercontent\.com$/.test(e.origin)||!deNotreCadre(e.source))return;
+ // v2.11 : notes tapees et pas encore enregistrees, gardees ici (la page peut etre fermee par un appel telephonique)
+ if(d.b07==='brouillon'){const K2='b07_br_'+ecole,k=String(d.k||'').slice(0,200);let m={};try{m=JSON.parse(localStorage.getItem(K2)||'{}')||{}}catch(x){}
+  if(d.d&&JSON.stringify(d.d).length<100000)m[k]=d.d;else delete m[k];
+  try{if(Object.keys(m).length)localStorage.setItem(K2,JSON.stringify(m));else localStorage.removeItem(K2)}catch(x){}return}
  const K='b07_ses_'+ecole;let s={};try{s=JSON.parse(localStorage.getItem(K)||'{}')||{}}catch(x){}
  if(d.b07==='pret'){if(auto===ecole&&!s.code&&!s.neuf)s.neuf=codePerso(ecole);auto='';essai=!!(s.code||s.neuf);const frais=Date.now()-(s.t||0)<30*60*1000;
-  e.source.postMessage({b07:'session',e:ecole,code:s.code||s.neuf||'',neuf:s.neuf||'',ecran:frais?s.ecran||'':'',envoyes:s.envoyes||{}},e.origin);return}
+  e.source.postMessage({b07:'session',e:ecole,code:s.code||s.neuf||'',neuf:s.neuf||'',ecran:frais?s.ecran||'':'',envoyes:s.envoyes||{},brouillons:(()=>{try{return JSON.parse(localStorage.getItem('b07_br_'+ecole)||'{}')||{}}catch(x){return{}}})()},e.origin);return}
  if(d.b07==='garde')s={code:String(d.code||'').slice(0,20),ecran:d.ecran==='envoi'?'envoi':'',envoyes:d.envoyes||{},t:Date.now()};
  else s={envoyes:s.envoyes||{}};
  try{localStorage.setItem(K,JSON.stringify(s))}catch(x){}
@@ -193,7 +197,7 @@ function aller(id){const change=id!==ecole;
  if(change){ecole=id;[eNom,eNomFr]=lireNom(id);codeLien='';history.replaceState(null,'',location.pathname)}
  if(sessionVide(id)&&codePerso(id)){auto=id;delete $('vue').dataset.u}
  garder(true);render();nomServeur();ouvrir()}
-function oter(id){try{localStorage.setItem(K_E,JSON.stringify(lireEcoles().filter(x=>x!==id)));localStorage.removeItem('b07_ses_'+id);localStorage.removeItem('b07_code_'+id);
+function oter(id){try{localStorage.setItem(K_E,JSON.stringify(lireEcoles().filter(x=>x!==id)));localStorage.removeItem('b07_ses_'+id);localStorage.removeItem('b07_code_'+id);localStorage.removeItem('b07_br_'+id);
   for(const k of['b07_ecole_dir','b07_ecole_vue'])if(localStorage.getItem(k)===id)localStorage.removeItem(k)}catch(x){}
  const l=lireEcoles();if(id===ecole){ecole='';eNom=eNomFr='';$('cadre').hidden=true;$('vue').removeAttribute('src');delete $('vue').dataset.u}
  if(l.length>1)choisir();else if(l.length)aller(l[0]);else location.replace(location.pathname)}
