@@ -1,5 +1,5 @@
-// bulletin07 - service worker - version 1.16 : reseau d'abord, copie locale sans connexion
-const CACHE = 'b07-2.16', FILES = ['./', 'index.html', 'manifest.json', 'icon-192.png', 'icon-512.png'];
+// bulletin07 - service worker - version 1.17 : reseau d'abord, copie locale sans connexion
+const CACHE = 'b07-2.17', FILES = ['./', 'index.html', 'manifest.json', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== CACHE).map(x => caches.delete(x))))); self.clients.claim(); });
 self.addEventListener('fetch', e => {
