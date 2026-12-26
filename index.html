@@ -5,7 +5,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" media="print" onload="this.media='all'">
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0b4f8a"><link rel="icon" href="icon-192.png"><script>/* iPhone : sans manifest, l'icone garde le lien de l'etablissement */window.IOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(/macintosh/i.test(navigator.userAgent)&&navigator.maxTouchPoints>1);window.LIEN0=location.href;if(window.IOS)document.querySelector('link[rel=manifest]').remove()</script><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="bulletin07">
 <style>
-/* ===== bulletin07 - accueil - version 2.17 ===== */
+/* ===== bulletin07 - accueil - version 2.18 ===== */
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0f1217);--ink:light-dark(#10131a,#eef1f6);--mut:light-dark(#545d6b,#a4aebd);--line:light-dark(#d3d9e2,#333b48);--soft:light-dark(#eef3f9,#1a202b);--blue:light-dark(#0b4f8a,#7db8ec)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "IBM Plex Sans Arabic","Segoe UI",Tahoma,"Noto Sans Arabic",Arial,sans-serif;overflow-x:clip}
@@ -72,7 +72,7 @@ html.dedans body{overflow:hidden}
 #ios li::before{content:counter(e);position:absolute;inset-inline-start:0;top:9px;width:30px;height:30px;border-radius:50%;background:#0b4f8a;color:#fff;font-weight:700;display:grid;place-items:center}
 #ios bdi{font-weight:700}#ios svg,#ios .pts{display:inline-grid;place-items:center;vertical-align:middle;width:30px;height:30px;padding:4px;margin-inline:3px;border:1px solid #b9c9de;border-radius:8px;color:#0b4f8a;box-sizing:border-box}
 #ios .pts{font-weight:700;letter-spacing:1px;font-size:14px;line-height:1;padding:0}#ios button{width:100%;margin-top:12px;background:#ffc107;color:#10131a;border:0;font-weight:700;min-height:50px}#ios p{margin:0 0 8px;font-size:17px;text-align:start}
-#ios .vid{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:12px;min-height:50px;border-radius:10px;background:#ffc107;color:#10131a;font-weight:700;font-size:17px;text-decoration:none}#ios .vid svg{border:0;padding:0;color:inherit}
+#ios .vid{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:12px;min-height:50px;border-radius:10px;background:#ffc107;color:#10131a;font-weight:700;font-size:17px;width:100%;border:0;font-family:inherit;cursor:pointer}#ios video{display:block;width:100%;max-width:300px;aspect-ratio:9/16;margin:12px auto 0;border-radius:12px;background:#22335c}#ios .vid svg{border:0;padding:0;color:inherit}
 #enter.petit{background:transparent;color:#fff;border:0;font-size:15px;font-weight:400;text-decoration:underline;min-height:40px;padding:4px}
 </style>
 <style>
@@ -86,7 +86,7 @@ footer small{display:block;margin-top:8px}
 <footer><div class="in"><div id="t-contact"></div><div class="ct" id="ct"></div><small id="t-copy"></small></div></footer>
 <script>
 {
-const VERSION='2.17';
+const VERSION='2.18';
 // A REMPLIR : adresse /exec de bulletin07, numero WhatsApp (chiffres avec 222), adresse e-mail
 const APP_URL='https://script.google.com/macros/s/AKfycbz_yfkuHb7cVYMfvVHS74ZTbOsXp-8COsnmuHwdvWPUnDPiCUWHFFevbtq0b0OjGwBq/exec';  // TEST : remplacer par le lien officiel apres l'examen
 const PHONE='22236655088';
@@ -134,11 +134,13 @@ let attente=false,peutInst=false,etatInst='';
 // v2.14 : etapes pour iPhone. v2.15 : Chrome sait aussi installer (verifie sur un
 // vrai iPhone le 26/12/2026). Ailleurs (Facebook, Messenger...), on fait d'abord copier le lien.
 // v2.16 : video d'installation sur iPhone (vide = pas de bouton)
-const VIDEO_IOS='https://www.youtube.com/shorts/gHFfIPb4kgA';
+// v2.18 : la video est dans le depot GitHub et se joue dans la page (plus de lien YouTube)
+const VIDEO_IOS='installation-iphone.mp4';
 const surIos=!!window.IOS&&!(matchMedia('(display-mode: standalone)').matches||navigator.standalone===true),
  chromeIos=/CriOS/.test(navigator.userAgent),autreNav=!chromeIos&&(/FxiOS|EdgiOS|OPiOS|OPT\/|GSA\/|FBAN|FBAV|Instagram|Snapchat|musical_ly|TikTok/i.test(navigator.userAgent)||!/Safari\//.test(navigator.userAgent));
 function vueIos(){if(!surIos)return;const t=T[lang],d=$('ios'),S='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Partager"><path d="M12 15V3M8 7l4-4 4 4M7 11H5v10h14V11h-2"/></svg>',P='<span class="pts" aria-label="menu">•••</span>',V='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>',L4=chromeIos?[t.iosC1].concat(t.iosL.slice(1)):t.iosL;
- d.innerHTML='<h2>'+t.iosT+'</h2>'+(autreNav?'<p>'+t.iosAut+'</p><button type="button" id="iosCop">'+t.iosCop+'</button>':'<ol>'+L4.map(x=>'<li>'+x.replace('{p}',P).replace('{s}',S).replace('{v}',V)+'</li>').join('')+'</ol>')+(VIDEO_IOS?'<a class="vid" target="_blank" rel="noopener" href="'+VIDEO_IOS+'"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>'+t.iosVid+'</a>':'');d.hidden=false;
+ d.innerHTML='<h2>'+t.iosT+'</h2>'+(autreNav?'<p>'+t.iosAut+'</p><button type="button" id="iosCop">'+t.iosCop+'</button>':'<ol>'+L4.map(x=>'<li>'+x.replace('{p}',P).replace('{s}',S).replace('{v}',V)+'</li>').join('')+'</ol>')+(VIDEO_IOS?'<button type="button" class="vid" id="iosVid"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>'+t.iosVid+'</button>':'');d.hidden=false;
+ const bv=d.querySelector('#iosVid');if(bv)bv.onclick=()=>{const v=document.createElement('video');v.controls=true;v.playsInline=true;v.setAttribute('playsinline','');v.src=VIDEO_IOS;bv.replaceWith(v);const q=v.play();if(q)q.catch(()=>{});v.scrollIntoView({block:'center',behavior:'smooth'})};
  if(autreNav)$('iosCop').onclick=async()=>{const L=window.LIEN0;let ok=false;try{await navigator.clipboard.writeText(L);ok=true}catch(x){const a=document.createElement('textarea');a.value=L;a.style.cssText='position:fixed;top:0;opacity:0';document.body.append(a);a.select();a.setSelectionRange(0,L.length);try{ok=document.execCommand('copy')}catch(y){}a.remove()}if(ok)$('iosCop').textContent=t.iosOk;else prompt(t.iosCop,L)};
  $('enter').textContent=t.iosEnt;$('enter').className='btn petit';$('ios').after($('enter'))}
 function majEntree(){$('enter').hidden=peutInst||(/android/i.test(navigator.userAgent)&&['iCours','iOk','iInconnu'].includes(etatInst))}
